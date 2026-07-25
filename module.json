@@ -29,7 +29,8 @@
         "type": "module",
         "compatibility": {
           "minimum": "1.2.1"
-        }
+        },
+        "manifest": "https://raw.githubusercontent.com/EasyModules/EasyModules/main/module.json"
       },
       {
         "id": "item-piles",
