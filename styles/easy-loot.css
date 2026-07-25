@@ -1,0 +1,396 @@
+/* EasyLoot configuration dialog */
+
+.easy-loot-config {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  max-height: min(72vh, 760px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 10px 8px 4px;
+  box-sizing: border-box;
+}
+
+.easy-loot-config fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--color-border-light-primary);
+  border-radius: 8px;
+}
+
+.easy-loot-config legend {
+  padding: 0 7px;
+  font-size: 1rem;
+}
+
+.easy-loot-config .hint {
+  margin: 0 0 12px;
+  opacity: 0.78;
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+
+.easy-loot-config .currency-grid,
+.easy-loot-config .valuables-grid,
+.easy-loot-config .other-drops-grid {
+  display: grid;
+  gap: 10px 18px;
+}
+
+.easy-loot-config .currency-grid {
+  grid-template-columns: repeat(5, minmax(90px, 1fr));
+}
+
+.easy-loot-config .valuables-grid {
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+}
+
+.easy-loot-config .other-drops-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.easy-loot-config label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.easy-loot-config label > span {
+  min-width: 0;
+}
+
+.easy-loot-config label small {
+  opacity: 0.72;
+  font-size: 0.85em;
+}
+
+.easy-loot-config input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+}
+
+.easy-loot-config .token-handling-section {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+.easy-loot-config .token-handling-option {
+  align-items: flex-start;
+}
+
+.easy-loot-config .token-handling-option span {
+  display: grid;
+  gap: 4px;
+}
+
+.easy-loot-config .token-handling-option strong {
+  font-weight: 600;
+}
+
+.easy-loot-config .token-handling-option small {
+  display: block;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .easy-loot-config .currency-grid {
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+  }
+
+  .easy-loot-config .other-drops-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .easy-loot-config {
+    max-height: 64vh;
+  }
+
+  .easy-loot-config .currency-grid,
+  .easy-loot-config .valuables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.easy-loot-config .loot-icon-picker {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.easy-loot-config .loot-icon-picker img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: 1px solid var(--color-border-light-primary);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.easy-loot-config .loot-icon-picker file-picker {
+  min-width: 0;
+}
+
+.easy-loot-config .loot-icon-controls {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.easy-loot-config .loot-icon-reset {
+  justify-self: start;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.easy-loot-config .other-drops-grid label > span {
+  display: grid;
+  gap: 2px;
+}
+
+@media (max-height: 760px) {
+  .easy-loot-config {
+    max-height: 68vh;
+  }
+}
+
+@media (max-width: 560px) {
+  .easy-loot-config .loot-icon-picker {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .easy-loot-config .loot-icon-picker img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.easy-loot-config .primary-currency-option,
+.easy-loot-config .wealth-level-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.easy-loot-config .wealth-level-option {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-light-2);
+  margin-bottom: 12px;
+}
+
+.easy-loot-config .primary-currency-option span,
+.easy-loot-config .wealth-level-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.easy-loot-config .primary-currency-option select,
+.easy-loot-config .wealth-level-option select {
+  width: 100%;
+}
+
+.easy-loot-catalog {
+  margin-top: 0.55rem;
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.025);
+}
+
+.easy-loot-catalog > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.easy-loot-catalog .catalog-count {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+
+.easy-loot-catalog > .hint,
+.easy-loot-catalog > .catalog-master,
+.easy-loot-catalog > .catalog-actions,
+.easy-loot-catalog > .catalog-grid {
+  margin-left: 0.7rem;
+  margin-right: 0.7rem;
+}
+
+.catalog-master {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.catalog-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.catalog-actions button {
+  width: auto;
+  min-height: 28px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.catalog-item-row {
+  display: grid;
+  grid-template-columns: auto 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.catalog-item-row img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 3px;
+}
+
+@media (max-width: 620px) {
+  .catalog-grid { grid-template-columns: 1fr; }
+}
+
+.configurable-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+}
+.configurable-toggle > label { min-width: 0; }
+.configurable-toggle small { display: block; opacity: 0.75; }
+.catalog-config-button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.catalog-count { font-size: 0.78rem; opacity: 0.72; min-width: 3.25rem; text-align: right; }
+.easy-loot-catalog-window .catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.35rem;
+  max-height: 470px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+.easy-loot-catalog-window .catalog-item-row {
+  display: grid;
+  grid-template-columns: auto 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem;
+}
+.easy-loot-catalog-window .catalog-actions { display:flex; gap:.4rem; margin-bottom:.5rem; }
+.scroll-mode-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,auto); gap:.5rem; align-items:center; }
+
+
+/* v1.4.1 configuration polish */
+.configurable-toggle { grid-template-columns: minmax(0, 1fr) 32px; }
+.configurable-toggle.compact { padding: 0.2rem 0; }
+.catalog-count { display: none !important; }
+.easy-loot-config .valuables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+.scroll-mode-row { grid-template-columns: minmax(130px, 0.75fr) minmax(210px, 1.25fr); align-items:center; gap: 10px; }
+.scroll-mode-control { display:grid; grid-template-columns:auto minmax(150px,1fr); align-items:center; gap:8px; min-width:0; }
+.scroll-mode-control > span { opacity:.78; white-space:nowrap; }
+.scroll-mode-control select { width:100%; min-width:0; }
+.easy-loot-catalog-window .catalog-item-row img { object-fit: contain; background: rgba(0,0,0,.18); }
+@media (max-width: 760px) {
+  .easy-loot-config .valuables-grid { grid-template-columns: 1fr; }
+  .scroll-mode-row, .scroll-mode-control { grid-template-columns: 1fr; }
+}
+
+/* v1.4.2 layout polish */
+.easy-loot-config .configurable-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) 36px;
+  justify-content: start;
+  align-items: center;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.easy-loot-config .configurable-toggle > label {
+  width: auto;
+  max-width: 100%;
+}
+
+.easy-loot-config .catalog-config-button {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+}
+
+.easy-loot-config .scroll-mode-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(150px, max-content) minmax(280px, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.easy-loot-config .scroll-mode-control {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: default;
+}
+
+.easy-loot-config .scroll-mode-control select {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .easy-loot-config .scroll-mode-row,
+  .easy-loot-config .scroll-mode-control {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .easy-loot-config .primary-currency-option,
+  .easy-loot-config .wealth-level-option {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}
+
+
