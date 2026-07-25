@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.8 — Dependency Installation Fix
+
+- Added the EasyModules Hub manifest URL to the required dependency metadata so Foundry VTT can locate and offer to install the Hub during EasyLoot installation.
+- Updated the package version, public API version, README, compatibility assessment, and GitHub release download URL to 1.7.8.
+- Revalidated the packaged manifest and release archive structure.
+
 ## 1.7.7 — Final Icon Pass and Release Polish
 
 - Updated Golden Chalice, Religious Tome, Royal Seal, Music Box, Hourglass, Vial of Blood, Family Brooch, Ornate Key, and Exotic Feather to the selected Foundry core icons.

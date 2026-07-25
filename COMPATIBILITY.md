@@ -1,4 +1,4 @@
-# EasyLoot 1.7.7 Compatibility Assessment
+# EasyLoot 1.7.8 Compatibility Assessment
 
 ## Scope
 

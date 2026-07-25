@@ -1,4 +1,4 @@
-# EasyLoot 1.7.7
+# EasyLoot 1.7.8
 
 ## Introduction
 
@@ -87,7 +87,7 @@ EasyLoot is an independent module and is not affiliated with or endorsed by Foun
 
 ## Compatibility Strategy
 
-EasyLoot 1.7.7 isolates its integrations behind small compatibility boundaries:
+EasyLoot 1.7.8 isolates its integrations behind small compatibility boundaries:
 
 - Foundry dialogs prefer `DialogV2` and retain the legacy `Dialog` fallback.
 - Item Piles calls are validated before generation starts.

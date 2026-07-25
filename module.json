@@ -2,7 +2,7 @@
   "id": "easy-loot",
   "title": "EasyLoot",
   "description": "Fast, configurable, thematic loot generation for the D&D 5e system using Item Piles. Part of the EasyModules suite.",
-  "version": "1.7.7",
+  "version": "1.7.8",
   "authors": [
     {
       "name": "EasyModules"
@@ -60,7 +60,7 @@
   ],
   "url": "https://github.com/EasyModules/EasyLoot",
   "manifest": "https://raw.githubusercontent.com/EasyModules/EasyLoot/main/module.json",
-  "download": "https://github.com/EasyModules/EasyLoot/releases/download/v1.7.7/easy-loot-v1.7.7.zip",
+  "download": "https://github.com/EasyModules/EasyLoot/releases/download/v1.7.8/easy-loot-v1.7.8.zip",
   "bugs": "https://github.com/EasyModules/EasyLoot/issues",
   "license": "LICENSE",
   "readme": "README.md",
