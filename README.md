@@ -1,68 +1,84 @@
-# EasyLoot 1.7.8
+# EasyLoot
 
-## Introduction
+**Version 1.0.0 — First Public Release**
 
-EasyLoot is part of the **EasyModules** suite.
+EasyLoot is a free module in the **EasyModules** suite for Foundry Virtual Tabletop. It generates immersive, configurable loot tailored to each creature's name, type, family, role, and Challenge Rating, allowing Game Masters to keep encounters moving without manually preparing every reward.
 
-EasyLoot is designed to make looting fast and effortless, allowing Game Masters to focus on the adventure instead of worrying about treasure, coins, or mundane equipment.
+EasyLoot preserves eligible equipment carried by the creature while filtering attacks, spells, skills, and other non-loot data. Generated rewards are converted into interactive piles through **Item Piles**, ready for players to inspect and collect.
 
-It automatically generates thematic loot based on a creature's name, type, and Challenge Rating (CR). It also preserves the creature's carried equipment, automatically filtering out attacks, skills, spells, and other non-item data.
+## Features
 
-Using the **Item Piles** module, EasyLoot creates an interactive Item Pile for every selected creature. The module also includes several configuration options to customize its behavior.
+- Contextual loot based on creature identity, type, family, role, and Challenge Rating.
+- Configurable currency, valuables, supplies, tools, miscellaneous items, narrative hooks, potions, and spell scrolls.
+- Preservation of eligible carried equipment with automatic filtering of non-loot entries.
+- Creature-specific rules and exceptions for thematic results.
+- Adjustable global Wealth Level.
+- Optional deletion of the original token after successful pile creation.
+- Managed macros for normal generation and contextual loot-pool testing.
+- Native Item Piles interaction, including its supported item and currency collection workflow.
+- Centralized configuration and launch controls through the EasyModules Hub.
 
 ## Requirements
 
 - Foundry Virtual Tabletop v14
 - D&D 5e System 5.3 or newer
+- EasyModules 1.0.0 or newer
 - Item Piles 3.3 or newer
 - Item Piles: D&D 5e
-- EasyModules Hub 1.2.1 or newer
 
-## Installation and Setup
+## Installation
 
-Install EasyLoot through Foundry VTT using this Manifest URL:
+Install EasyLoot through Foundry VTT using this manifest URL:
 
 ```text
 https://raw.githubusercontent.com/EasyModules/EasyLoot/main/module.json
 ```
 
-Then enable **EasyLoot** in a D&D 5e World. Foundry will prompt you to install or enable its required dependencies:
+Enable **EasyLoot** in a D&D 5e world. Foundry will prompt you to install or enable its required dependencies when available:
 
 - **EasyModules**
 - **Item Piles**
 - **Item Piles: D&D 5e**
 
-Once installed, EasyLoot automatically creates two World Macros:
+## Getting Started
 
-- **EasyLoot** — Creates an interactive Item Pile with randomized loot based on your saved configuration.
-- **EasyLoot – Test Possible Loot** — Forces the eligible chances for the selected creature to trigger, while respecting its detected profiles, modifiers, families, enabled categories, and item selections. It does not inject unrelated catalog items and is intended to inspect that creature’s contextual loot pool.
+When the module is enabled, EasyLoot creates or updates two world macros:
 
-The EasyLoot configuration window can be accessed through the **EasyModules Hub**.
+- **EasyLoot** — Generates randomized contextual loot using the saved configuration.
+- **EasyLoot – Test Possible Loot** — Forces eligible chances for the selected creature while respecting its detected profiles, modifiers, families, enabled categories, and item selections. It is intended for inspecting that creature's contextual loot pool.
 
-It is also available through the public API:
+To generate loot:
 
-```js
-await game.easyLoot.openConfiguration();
-await game.easyLoot.configureAndGenerate();
-```
-
-## Usage
-
-1. Open the configuration window and adjust the module settings as desired.
+1. Open EasyLoot settings from the **EasyModules Hub** and adjust the configuration as needed.
 2. Select one or more creature tokens.
-3. Run the **EasyLoot** macro created during installation or click **Generate Loot** from the **EasyModules Hub**.
-4. EasyLoot creates an interactive Item Pile Actor, adds items and currency for players to collect, removes inherited token effects, and finally deletes the original token if that option is enabled. Tokens that generate no loot are deleted when token deletion is enabled, or preserved when that option is disabled.
+3. Run the **EasyLoot** macro or use **Generate Loot** from the Hub.
+4. EasyLoot creates an interactive Item Pile, transfers eligible items and generated currency, removes inherited token effects, and optionally deletes the original token after successful completion.
 
-### Currency behavior
+If a creature generates no loot, the token is deleted only when token deletion is enabled.
 
-Currency is not guaranteed. Eligible creatures have a base 70% chance to carry money, increased by 2% per CR and capped at 95%. The Game Master can choose a primary denomination or allow EasyLoot to select one contextually. Gold is the default primary currency.
+## Loot Intelligence
 
-Beasts and ordinary Elementals never generate loot. Intelligent genie families such as Djinni, Efreeti, Dao, and Marid are handled as explicit exceptions.
+EasyLoot combines structured creature data with words found in the actor's name. Creature families establish the main loot identity, while roles such as Captain, Shaman, Alchemist, Herbalist, or Smith can add lower-weight secondary profiles. This supports official and third-party variants without requiring an exact actor-name match.
 
+Beasts and ordinary Elementals do not generate loot. Intelligent genie families such as Djinni, Efreeti, Dao, and Marid are handled as explicit exceptions.
+
+## Currency and Wealth
+
+Currency is not guaranteed. Eligible creatures have a base 70% chance to carry money, increased by 2% per CR and capped at 95%. The Game Master may choose a primary denomination or allow EasyLoot to select one contextually. Gold is the default primary currency.
+
+The global **Wealth Level** setting scales generated currency:
+
+- Very Low — 50%
+- Low — 75%
+- Normal — 100%
+- High — 125%
+- Very High — 150%
+
+Wealth Level also biases gems, rings, and necklaces toward lower- or higher-value results without changing their base appearance chance.
 
 ## Public API
 
-EasyLoot exposes its API through `game.easyLoot` after the `ready` hook.
+EasyLoot exposes its supported API through `game.easyLoot` after the `ready` hook:
 
 ```js
 await game.easyLoot.generate();
@@ -71,42 +87,28 @@ await game.easyLoot.testDrops({ deleteTokens: false });
 await game.easyLoot.configureAndGenerate();
 ```
 
-The legacy `game.autoLoot` alias is retained for backward compatibility.
+The legacy `game.autoLoot` alias remains available for backward compatibility.
+
+## Compatibility
+
+EasyLoot isolates its external integrations behind compatibility boundaries:
+
+- Foundry dialogs prefer `DialogV2` and retain a legacy `Dialog` fallback.
+- Item Piles APIs are validated before source tokens are modified.
+- D&D 5e spell-scroll conversion is detected at runtime.
+- Compendium indexes are cached per cycle and invalidated when relevant Items or compendiums change.
+- Exact item-name matches are preferred, with conservative word-boundary fallback matching.
+
+Major Foundry, D&D 5e, or Item Piles releases should be regression-tested before verified compatibility versions are increased. See [COMPATIBILITY.md](COMPATIBILITY.md) for the detailed assessment.
 
 ## Support
 
-When reporting a problem, include your Foundry VTT version, D&D 5e system version, Item Piles version, the creature used for testing, and any relevant browser-console error.
+Report problems through the [EasyLoot issue tracker](https://github.com/EasyModules/EasyLoot/issues). Include the Foundry VTT version, D&D 5e system version, Item Piles version, the creature used for testing, and any relevant browser-console error.
 
-## License
+## License and Third-Party Notices
 
 Copyright © 2026 EasyModules. All rights reserved. See [LICENSE](LICENSE).
 
 Third-party attribution and trademark notices are available in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 EasyLoot is an independent module and is not affiliated with or endorsed by Foundry Gaming LLC, Wizards of the Coast LLC, or the Item Piles developers.
-
-## Compatibility Strategy
-
-EasyLoot 1.7.8 isolates its integrations behind small compatibility boundaries:
-
-- Foundry dialogs prefer `DialogV2` and retain the legacy `Dialog` fallback.
-- Item Piles calls are validated before generation starts.
-- D&D 5e spell-scroll conversion is feature-detected at runtime.
-- Compendium indexes are loaded once per cycle, protected against concurrent requests, and invalidated when Items or compendiums change.
-- Item lookup prefers exact names and uses conservative word-boundary matching for fallbacks.
-
-Major Foundry, D&D 5e, or Item Piles releases should still be tested before the manifest's verified versions are increased. See `COMPATIBILITY.md` for the detailed risk assessment.
-## Creature intelligence
-
-EasyLoot combines creature family, structured subtype/species data, and role words in the actor name. Family matches establish the primary loot identity, while titles such as Captain, Shaman, Alchemist, or Herbalist add lower-weight secondary profiles. This allows third-party variants such as Orc Shaman, Goblin Pirate Captain, Dryad Herbalist, or Duergar Master Smith to receive thematic loot without requiring an exact SRD actor match.
-
-
-
-## Wealth Level
-
-The configuration window includes a global Wealth Level control. It scales the amount of generated currency: Very Low 50%, Low 75%, Normal 100%, High 125%, and Very High 150%. It does not change the chance that valuables appear; instead, it biases gems, rings, and necklaces toward lower-value results at low settings and higher-value results at high settings. Normal is the default.
-
-
-## Loot pickup
-
-EasyLoot-generated piles use Item Piles' native **Take All Items** control. It transfers the pile's items and currencies through Item Piles' supported workflow. Individual item and currency controls remain available when players want to take only part of the loot.

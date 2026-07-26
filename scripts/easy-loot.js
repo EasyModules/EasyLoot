@@ -1,5 +1,5 @@
 /*
- * EasyLoot v1.7.8
+ * EasyLoot v1.0.0
  * Foundry Virtual Tabletop v14 | D&D 5e 5.3+ | Item Piles 3.3+
  *
  * Generates thematic loot, preserves eligible carried equipment, creates an
@@ -4279,7 +4279,7 @@ Hooks.once("ready", async () => {
       deleteTokens: options.deleteTokens ?? false
     }),
     ensureWorldMacros,
-    version: "1.7.8"
+    version: "1.0.0"
   });
 
   game.easyLoot = api;

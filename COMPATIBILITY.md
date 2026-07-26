@@ -1,4 +1,4 @@
-# EasyLoot 1.7.8 Compatibility Assessment
+# EasyLoot 1.0.0 Compatibility Assessment
 
 ## Scope
 
@@ -48,7 +48,7 @@ This document evaluates resilience against minor updates, major Foundry releases
 
 ### Compendiums
 
-**Improvements in 1.4.0**
+**Current safeguards**
 
 - Only one index build can run at a time. Concurrent callers share the same promise.
 - Failed lookups are cached.
