@@ -1,6 +1,7 @@
 # EasyLoot
 
 **Version 1.0.0 — First Public Release**
+
 follow for more... https://www.patreon.com/EasyModules
 
 EasyLoot is a free module in the **EasyModules** suite for Foundry Virtual Tabletop. It generates immersive, configurable loot tailored to each creature's name, type, family, role, and Challenge Rating, allowing Game Masters to keep encounters moving without manually preparing every reward.
@@ -104,7 +105,7 @@ Major Foundry, D&D 5e, or Item Piles releases should be regression-tested before
 
 ## Support
 
-Report problems through the [EasyLoot issue tracker](https://github.com/EasyModules/EasyLoot/issues). Include the Foundry VTT version, D&D 5e system version, Item Piles version, the creature used for testing, and any relevant browser-console error.
+Support development and access EasyModules releases and report bugs through [Patreon](https://www.patreon.com/EasyModules).
 
 ## License and Third-Party Notices
 
