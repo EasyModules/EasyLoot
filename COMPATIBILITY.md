@@ -1,4 +1,4 @@
-# EasyLoot 1.0.0 Compatibility Assessment
+# EasyLoot 1.0.1 Compatibility Assessment
 
 ## Scope
 
@@ -66,7 +66,7 @@ This document evaluates resilience against minor updates, major Foundry releases
 
 | Update type | Expected risk | Likely maintenance |
 |---|---|---|
-| Foundry v14 build update | Low | Smoke test dialogs, token deletion, pile placement |
+| Foundry v13/v14 build update | Low | Smoke test dialogs, token deletion, pile placement |
 | D&D 5e 5.3.x update | Low to medium | Test item schemas and scroll conversion |
 | Item Piles 3.3.x update | Low to medium | Test create/add item/add currency workflow |
 | Compendium content update | Low | Test aliases and exact item selection |

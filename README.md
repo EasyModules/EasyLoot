@@ -1,8 +1,6 @@
+Follow for more... https://www.patreon.com/EasyModules
+
 # EasyLoot
-
-**Version 1.0.0 — First Public Release**
-
-follow for more... https://www.patreon.com/EasyModules
 
 EasyLoot is a free module in the **EasyModules** suite for Foundry Virtual Tabletop. It generates immersive, configurable loot tailored to each creature's name, type, family, role, and Challenge Rating, allowing Game Masters to keep encounters moving without manually preparing every reward.
 
@@ -11,6 +9,7 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 ## Features
 
 - Contextual loot based on creature identity, type, family, role, and Challenge Rating.
+- Modern tabbed configuration interface with the same visual language as the current EasyModules suite.
 - Configurable currency, valuables, supplies, tools, miscellaneous items, narrative hooks, potions, and spell scrolls.
 - Preservation of eligible carried equipment with automatic filtering of non-loot entries.
 - Creature-specific rules and exceptions for thematic results.
@@ -22,9 +21,9 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 
 ## Requirements
 
-- Foundry Virtual Tabletop v14
+- Foundry Virtual Tabletop v13 through v14 (verified on v14.364)
 - D&D 5e System 5.3 or newer
-- EasyModules 1.0.0 or newer
+- EasyModules Hub 1.0.6 or newer (required)
 - Item Piles 3.3 or newer
 - Item Piles: D&D 5e
 
@@ -33,12 +32,12 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 Install EasyLoot through Foundry VTT using this manifest URL:
 
 ```text
-https://raw.githubusercontent.com/EasyModules/EasyLoot/main/module.json
+https://github.com/EasyModules/EasyLoot/releases/latest/download/module.json
 ```
 
 Enable **EasyLoot** in a D&D 5e world. Foundry will prompt you to install or enable its required dependencies when available:
 
-- **EasyModules**
+- **EasyModules Hub**
 - **Item Piles**
 - **Item Piles: D&D 5e**
 
@@ -93,6 +92,8 @@ The legacy `game.autoLoot` alias remains available for backward compatibility.
 
 ## Compatibility
 
+EasyLoot supports Foundry VTT v13 through v14 and is verified against v14.364. The v13 compatibility path uses the same guarded public APIs and fallbacks.
+
 EasyLoot isolates its external integrations behind compatibility boundaries:
 
 - Foundry dialogs prefer `DialogV2` and retain a legacy `Dialog` fallback.
@@ -105,11 +106,15 @@ Major Foundry, D&D 5e, or Item Piles releases should be regression-tested before
 
 ## Support
 
-Support development and access EasyModules releases and report bugs through [Patreon](https://www.patreon.com/EasyModules).
+Report problems through the [EasyLoot issue tracker](https://github.com/EasyModules/EasyLoot/issues). Include the Foundry VTT version, D&D 5e system version, Item Piles version, the creature used for testing, and any relevant browser-console error.
+
+## Development
+
+EasyLoot is developed and maintained by EasyModules with AI-assisted implementation and code review. Release decisions, testing, licensing, and maintenance remain the responsibility of EasyModules.
 
 ## License and Third-Party Notices
 
-Copyright © 2026 EasyModules. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2026 EasyModules. Distributed under the **EasyModules Software License — Version 1.0**. See [LICENSE](LICENSE).
 
 Third-party attribution and trademark notices are available in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

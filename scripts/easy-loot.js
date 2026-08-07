@@ -1,6 +1,6 @@
 /*
- * EasyLoot v1.0.0
- * Foundry Virtual Tabletop v14 | D&D 5e 5.3+ | Item Piles 3.3+
+ * EasyLoot v1.0.1
+ * Foundry Virtual Tabletop v13–v14 | D&D 5e 5.3+ | Item Piles 3.3+
  *
  * Generates thematic loot, preserves eligible carried equipment, creates an
  * Item Pile, transfers items and currency, cleans inherited token state, and
@@ -3555,11 +3555,21 @@ function hiddenCatalogInputs(category, catalog, selection = {}) {
 }
 
 function configurableToggle({ name, label, enabled, category, catalog, selection, hint = "", compact = false }) {
-  return `<div class="configurable-toggle${compact ? " compact" : ""}">
-    <label><input type="checkbox" name="${name}" ${checked(enabled)}> <span>${label}${hint ? `<small>${hint}</small>` : ""}</span></label>
-    <button type="button" class="catalog-config-button" data-config-category="${category}" title="${localize("EASYLOOT.Actions.ConfigureItems")}"><i class="fas fa-gear"></i></button>
+  return `<div class="configurable-toggle el-toggle-card${compact ? " compact" : ""}">
+    <label class="el-toggle-main">
+      <span class="el-toggle-copy"><strong>${label}</strong>${hint ? `<small>${hint}</small>` : ""}</span>
+      <input class="el-switch-input" type="checkbox" name="${name}" ${checked(enabled)}>
+    </label>
+    <button type="button" class="catalog-config-button" data-config-category="${category}" title="${localize("EASYLOOT.Actions.ConfigureItems")}" aria-label="${localize("EASYLOOT.Actions.ConfigureItems")}"><i class="fas fa-gear"></i></button>
     ${hiddenCatalogInputs(category, catalog, selection)}
   </div>`;
+}
+
+function simpleToggle({ name, label, enabled, hint = "" }) {
+  return `<label class="el-toggle-card el-toggle-main el-toggle-simple">
+    <span class="el-toggle-copy"><strong>${label}</strong>${hint ? `<small>${hint}</small>` : ""}</span>
+    <input class="el-switch-input" type="checkbox" name="${name}" ${checked(enabled)}>
+  </label>`;
 }
 
 function catalogRows(catalog, category, selection = {}) {
@@ -3662,93 +3672,132 @@ function checked(value) {
 
 function buildConfigurationFields(current) {
   return `
-    <fieldset class="easy-loot-section currency-section">
-      <legend><strong>${localize("EASYLOOT.Config.Currency.Title")}</strong></legend>
-      <p class="hint">${localize("EASYLOOT.Config.Currency.Hint")}</p>
-      <label class="primary-currency-option">
-        <span><strong>${localize("EASYLOOT.Config.Currency.Primary")}</strong><small>${localize("EASYLOOT.Config.Currency.PrimaryHint")}</small></span>
-        <select name="primaryCurrency">
-          <option value="gp" ${current.primaryCurrency === "gp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Gold")}</option>
-          <option value="sp" ${current.primaryCurrency === "sp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Silver")}</option>
-          <option value="cp" ${current.primaryCurrency === "cp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Copper")}</option>
-          <option value="ep" ${current.primaryCurrency === "ep" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Electrum")}</option>
-          <option value="pp" ${current.primaryCurrency === "pp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Platinum")}</option>
-          <option value="none" ${current.primaryCurrency === "none" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.NoPrimary")}</option>
-        </select>
-      </label>
-      <label class="wealth-level-option">
-        <span><strong>${localize("EASYLOOT.Config.Currency.WealthLevel")}</strong><small>${localize("EASYLOOT.Config.Currency.WealthLevelHint")}</small></span>
-        <select name="wealthLevel">
-          <option value="veryLow" ${current.wealthLevel === "veryLow" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthVeryLow")}</option>
-          <option value="low" ${current.wealthLevel === "low" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthLow")}</option>
-          <option value="normal" ${current.wealthLevel === "normal" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthNormal")}</option>
-          <option value="high" ${current.wealthLevel === "high" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthHigh")}</option>
-          <option value="veryHigh" ${current.wealthLevel === "veryHigh" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthVeryHigh")}</option>
-        </select>
-      </label>
-      <div class="currency-grid">
-        <label><input type="checkbox" name="cp" ${checked(current.currencies.cp)}> <span>${localize("EASYLOOT.Config.Currency.Copper")} <small>(cp)</small></span></label>
-        <label><input type="checkbox" name="sp" ${checked(current.currencies.sp)}> <span>${localize("EASYLOOT.Config.Currency.Silver")} <small>(sp)</small></span></label>
-        <label><input type="checkbox" name="ep" ${checked(current.currencies.ep)}> <span>${localize("EASYLOOT.Config.Currency.Electrum")} <small>(ep)</small></span></label>
-        <label><input type="checkbox" name="gp" ${checked(current.currencies.gp)}> <span>${localize("EASYLOOT.Config.Currency.Gold")} <small>(gp)</small></span></label>
-        <label><input type="checkbox" name="pp" ${checked(current.currencies.pp)}> <span>${localize("EASYLOOT.Config.Currency.Platinum")} <small>(pp)</small></span></label>
+    <header class="el-config-header">
+      <div class="el-config-mark"><i class="fas fa-sack-dollar" aria-hidden="true"></i></div>
+      <div class="el-config-heading">
+        <h1>${localize("EASYLOOT.Config.Header.Title")}</h1>
+        <p>${localize("EASYLOOT.Config.Header.Subtitle")}</p>
       </div>
-    </fieldset>
+    </header>
 
-    <fieldset class="easy-loot-section">
-      <legend><strong>${localize("EASYLOOT.Config.Valuables.Title")}</strong></legend>
-      <div class="valuables-grid">
-        ${configurableToggle({name:"gems",label:localize("EASYLOOT.Config.Valuables.Gems"),enabled:current.valuables.gems,category:"gems",catalog:getGemCatalog(),selection:current.itemSelections.gems,compact:true})}
-        ${configurableToggle({name:"rings",label:localize("EASYLOOT.Config.Valuables.Rings"),enabled:current.valuables.rings,category:"rings",catalog:tableCatalog(RING_TABLE,"ring"),selection:current.itemSelections.rings,compact:true})}
-        ${configurableToggle({name:"necklaces",label:localize("EASYLOOT.Config.Valuables.Necklaces"),enabled:current.valuables.necklaces,category:"necklaces",catalog:tableCatalog(NECKLACE_TABLE,"necklace"),selection:current.itemSelections.necklaces,compact:true})}
-      </div>
-    </fieldset>
+    <nav class="el-tabs" aria-label="${localize("EASYLOOT.Config.Tabs.Label")}">
+      <button type="button" class="active" data-el-tab="treasure"><i class="fas fa-coins" aria-hidden="true"></i><span>${localize("EASYLOOT.Config.Tabs.Treasure")}</span></button>
+      <button type="button" data-el-tab="drops"><i class="fas fa-gem" aria-hidden="true"></i><span>${localize("EASYLOOT.Config.Tabs.Drops")}</span></button>
+      <button type="button" data-el-tab="token"><i class="fas fa-chess-pawn" aria-hidden="true"></i><span>${localize("EASYLOOT.Config.Tabs.Token")}</span></button>
+    </nav>
 
-    <fieldset class="easy-loot-section">
-      <legend><strong>${localize("EASYLOOT.Config.Catalog.NarrativeTitle")}</strong></legend>
-      ${configurableToggle({name:"narrativeItems",label:localize("EASYLOOT.Config.Catalog.NarrativeItems"),enabled:current.narrativeItems,category:"narrativeItems",catalog:NARRATIVE_ITEM_CATALOG,selection:current.itemSelections.narrativeItems})}
-      ${configurableToggle({name:"narrativeHooks",label:localize("EASYLOOT.Config.Catalog.NarrativeHooks"),enabled:current.narrativeHooks,category:"narrativeHooks",catalog:NARRATIVE_HOOK_CATALOG,selection:current.itemSelections.narrativeHooks})}
-    </fieldset>
-
-    <fieldset class="easy-loot-section">
-      <legend><strong>${localize("EASYLOOT.Config.OtherDrops.Title")}</strong></legend>
-      <div class="other-drops-grid">
-        <label><input type="checkbox" name="healingPotions" ${checked(current.healingPotions)}> <span>${localize("EASYLOOT.Config.OtherDrops.HealingPotions")}</span></label>
-        <div class="scroll-mode-row">
-          <label class="scroll-enabled"><input type="checkbox" name="spellScrolls" ${checked(current.spellScrolls)}> <span>${localize("EASYLOOT.Config.OtherDrops.SpellScrolls")}</span></label>
-          <label class="scroll-mode-control"><span>${localize("EASYLOOT.Config.Scrolls.Mode")}</span><select name="spellScrollMode"><option value="known" ${current.spellScrollMode === "known" ? "selected" : ""}>${localize("EASYLOOT.Config.Scrolls.KnownShort")}</option><option value="random" ${current.spellScrollMode === "random" ? "selected" : ""}>${localize("EASYLOOT.Config.Scrolls.RandomShort")}</option></select></label>
+    <div class="el-panel-stack">
+      <section class="el-panel active" data-el-panel="treasure">
+        <div class="el-section-title">
+          <div><span class="el-kicker">${localize("EASYLOOT.Config.Tabs.Treasure")}</span><h2>${localize("EASYLOOT.Config.Currency.Title")}</h2></div>
+          <i class="fas fa-coins" aria-hidden="true"></i>
         </div>
-        ${configurableToggle({name:"usefulTools",label:localize("EASYLOOT.Config.OtherDrops.UsefulTools"),enabled:current.usefulTools,category:"usefulTools",catalog:getUtilityCatalog("tools"),selection:current.itemSelections.usefulTools})}
-        ${configurableToggle({name:"supplies",label:localize("EASYLOOT.Config.Catalog.Supplies"),enabled:current.supplies,category:"supplies",catalog:getSupplyCatalog(),selection:current.itemSelections.supplies})}
-        ${configurableToggle({name:"miscellaneous",label:localize("EASYLOOT.Config.OtherDrops.Miscellaneous"),enabled:current.miscellaneous,category:"miscellaneous",catalog:getUtilityCatalog("miscellaneous"),selection:current.itemSelections.miscellaneous})}
-        <label><input type="checkbox" name="carryingItems" ${checked(current.carryingItems)}> <span>${localize("EASYLOOT.Config.OtherDrops.CarryingItems")}</span></label>
-      </div>
-    </fieldset>
+        <p class="el-hint">${localize("EASYLOOT.Config.Currency.Hint")}</p>
 
-    <fieldset class="easy-loot-section token-handling-section">
-      <legend><strong>${localize("EASYLOOT.Config.TokenHandling.Title")}</strong></legend>
-      <label class="token-handling-option">
-        <input type="checkbox" name="deleteTokens" ${checked(current.deleteTokens)}>
-        <span>
-          <strong>${localize("EASYLOOT.Config.TokenHandling.DeleteLabel")}</strong>
-          <small>${localize("EASYLOOT.Config.TokenHandling.DeleteHint")}</small>
-        </span>
-      </label>
-    </fieldset>
-
-    <fieldset class="easy-loot-section loot-appearance-section">
-      <legend><strong>${localize("EASYLOOT.Config.Appearance.Title")}</strong></legend>
-      <div class="loot-icon-picker">
-        <img class="loot-icon-preview" src="${escapeAttribute(current.lootIcon)}" alt="" width="64" height="64">
-        <div class="loot-icon-controls">
-          <file-picker name="lootIcon" type="imagevideo" value="${escapeAttribute(current.lootIcon)}"></file-picker>
-          <button type="button" class="loot-icon-reset" data-default-icon="${escapeAttribute(DEFAULT_LOOT_ICON)}">
-            <i class="fas fa-rotate-left" aria-hidden="true"></i>
-            ${localize("EASYLOOT.Actions.RestoreDefault")}
-          </button>
+        <div class="el-setting-grid el-setting-grid-two">
+          <label class="el-setting-card">
+            <span><strong>${localize("EASYLOOT.Config.Currency.Primary")}</strong><small>${localize("EASYLOOT.Config.Currency.PrimaryHint")}</small></span>
+            <select name="primaryCurrency">
+              <option value="gp" ${current.primaryCurrency === "gp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Gold")}</option>
+              <option value="sp" ${current.primaryCurrency === "sp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Silver")}</option>
+              <option value="cp" ${current.primaryCurrency === "cp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Copper")}</option>
+              <option value="ep" ${current.primaryCurrency === "ep" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Electrum")}</option>
+              <option value="pp" ${current.primaryCurrency === "pp" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.Platinum")}</option>
+              <option value="none" ${current.primaryCurrency === "none" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.NoPrimary")}</option>
+            </select>
+          </label>
+          <label class="el-setting-card">
+            <span><strong>${localize("EASYLOOT.Config.Currency.WealthLevel")}</strong><small>${localize("EASYLOOT.Config.Currency.WealthLevelHint")}</small></span>
+            <select name="wealthLevel">
+              <option value="veryLow" ${current.wealthLevel === "veryLow" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthVeryLow")}</option>
+              <option value="low" ${current.wealthLevel === "low" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthLow")}</option>
+              <option value="normal" ${current.wealthLevel === "normal" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthNormal")}</option>
+              <option value="high" ${current.wealthLevel === "high" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthHigh")}</option>
+              <option value="veryHigh" ${current.wealthLevel === "veryHigh" ? "selected" : ""}>${localize("EASYLOOT.Config.Currency.WealthVeryHigh")}</option>
+            </select>
+          </label>
         </div>
-      </div>
-    </fieldset>`;
+
+        <h3 class="el-subtitle">${localize("EASYLOOT.Config.Currency.Denominations")}</h3>
+        <div class="el-coin-grid">
+          <label class="el-coin-option"><input type="checkbox" name="cp" ${checked(current.currencies.cp)}><span><b>CP</b><small>${localize("EASYLOOT.Config.Currency.Copper")}</small></span></label>
+          <label class="el-coin-option"><input type="checkbox" name="sp" ${checked(current.currencies.sp)}><span><b>SP</b><small>${localize("EASYLOOT.Config.Currency.Silver")}</small></span></label>
+          <label class="el-coin-option"><input type="checkbox" name="ep" ${checked(current.currencies.ep)}><span><b>EP</b><small>${localize("EASYLOOT.Config.Currency.Electrum")}</small></span></label>
+          <label class="el-coin-option"><input type="checkbox" name="gp" ${checked(current.currencies.gp)}><span><b>GP</b><small>${localize("EASYLOOT.Config.Currency.Gold")}</small></span></label>
+          <label class="el-coin-option"><input type="checkbox" name="pp" ${checked(current.currencies.pp)}><span><b>PP</b><small>${localize("EASYLOOT.Config.Currency.Platinum")}</small></span></label>
+        </div>
+
+        <div class="el-section-title el-section-title-spaced">
+          <div><h2>${localize("EASYLOOT.Config.Valuables.Title")}</h2><p>${localize("EASYLOOT.Config.Valuables.Hint")}</p></div>
+          <i class="fas fa-gem" aria-hidden="true"></i>
+        </div>
+        <div class="el-toggle-grid el-toggle-grid-three">
+          ${configurableToggle({name:"gems",label:localize("EASYLOOT.Config.Valuables.Gems"),enabled:current.valuables.gems,category:"gems",catalog:getGemCatalog(),selection:current.itemSelections.gems,compact:true})}
+          ${configurableToggle({name:"rings",label:localize("EASYLOOT.Config.Valuables.Rings"),enabled:current.valuables.rings,category:"rings",catalog:tableCatalog(RING_TABLE,"ring"),selection:current.itemSelections.rings,compact:true})}
+          ${configurableToggle({name:"necklaces",label:localize("EASYLOOT.Config.Valuables.Necklaces"),enabled:current.valuables.necklaces,category:"necklaces",catalog:tableCatalog(NECKLACE_TABLE,"necklace"),selection:current.itemSelections.necklaces,compact:true})}
+        </div>
+      </section>
+
+      <section class="el-panel" data-el-panel="drops">
+        <div class="el-section-title">
+          <div><span class="el-kicker">${localize("EASYLOOT.Config.Tabs.Drops")}</span><h2>${localize("EASYLOOT.Config.OtherDrops.Title")}</h2><p>${localize("EASYLOOT.Config.OtherDrops.Hint")}</p></div>
+          <i class="fas fa-box-open" aria-hidden="true"></i>
+        </div>
+
+        <div class="el-toggle-grid el-toggle-grid-two">
+          ${simpleToggle({name:"healingPotions",label:localize("EASYLOOT.Config.OtherDrops.HealingPotions"),enabled:current.healingPotions,hint:localize("EASYLOOT.Config.OtherDrops.HealingPotionsHint")})}
+          ${simpleToggle({name:"carryingItems",label:localize("EASYLOOT.Config.OtherDrops.CarryingItems"),enabled:current.carryingItems,hint:localize("EASYLOOT.Config.OtherDrops.CarryingItemsHint")})}
+          ${configurableToggle({name:"usefulTools",label:localize("EASYLOOT.Config.OtherDrops.UsefulTools"),enabled:current.usefulTools,category:"usefulTools",catalog:getUtilityCatalog("tools"),selection:current.itemSelections.usefulTools,hint:localize("EASYLOOT.Config.OtherDrops.UsefulToolsHint")})}
+          ${configurableToggle({name:"supplies",label:localize("EASYLOOT.Config.Catalog.Supplies"),enabled:current.supplies,category:"supplies",catalog:getSupplyCatalog(),selection:current.itemSelections.supplies,hint:localize("EASYLOOT.Config.Catalog.SuppliesHint")})}
+          ${configurableToggle({name:"miscellaneous",label:localize("EASYLOOT.Config.OtherDrops.Miscellaneous"),enabled:current.miscellaneous,category:"miscellaneous",catalog:getUtilityCatalog("miscellaneous"),selection:current.itemSelections.miscellaneous,hint:localize("EASYLOOT.Config.OtherDrops.MiscellaneousHint")})}
+        </div>
+
+        <div class="el-scroll-card">
+          <div class="el-scroll-toggle">
+            <span class="el-icon-badge"><i class="fas fa-scroll" aria-hidden="true"></i></span>
+            <label class="el-toggle-main">
+              <span class="el-toggle-copy"><strong>${localize("EASYLOOT.Config.OtherDrops.SpellScrolls")}</strong><small>${localize("EASYLOOT.Config.OtherDrops.SpellScrollsHint")}</small></span>
+              <input class="el-switch-input" type="checkbox" name="spellScrolls" ${checked(current.spellScrolls)}>
+            </label>
+          </div>
+          <label class="el-scroll-mode"><span>${localize("EASYLOOT.Config.Scrolls.Mode")}</span><select name="spellScrollMode"><option value="known" ${current.spellScrollMode === "known" ? "selected" : ""}>${localize("EASYLOOT.Config.Scrolls.KnownShort")}</option><option value="random" ${current.spellScrollMode === "random" ? "selected" : ""}>${localize("EASYLOOT.Config.Scrolls.RandomShort")}</option></select></label>
+        </div>
+
+        <div class="el-section-title el-section-title-spaced">
+          <div><h2>${localize("EASYLOOT.Config.Catalog.NarrativeTitle")}</h2><p>${localize("EASYLOOT.Config.Catalog.NarrativeIntro")}</p></div>
+          <i class="fas fa-feather-pointed" aria-hidden="true"></i>
+        </div>
+        <div class="el-toggle-grid el-toggle-grid-two">
+          ${configurableToggle({name:"narrativeItems",label:localize("EASYLOOT.Config.Catalog.NarrativeItems"),enabled:current.narrativeItems,category:"narrativeItems",catalog:NARRATIVE_ITEM_CATALOG,selection:current.itemSelections.narrativeItems,hint:localize("EASYLOOT.Config.Catalog.NarrativeItemsHint")})}
+          ${configurableToggle({name:"narrativeHooks",label:localize("EASYLOOT.Config.Catalog.NarrativeHooks"),enabled:current.narrativeHooks,category:"narrativeHooks",catalog:NARRATIVE_HOOK_CATALOG,selection:current.itemSelections.narrativeHooks,hint:localize("EASYLOOT.Config.Catalog.NarrativeHooksHint")})}
+        </div>
+      </section>
+
+      <section class="el-panel" data-el-panel="token">
+        <div class="el-section-title">
+          <div><span class="el-kicker">${localize("EASYLOOT.Config.Tabs.Token")}</span><h2>${localize("EASYLOOT.Config.TokenHandling.Title")}</h2><p>${localize("EASYLOOT.Config.TokenHandling.Intro")}</p></div>
+          <i class="fas fa-chess-pawn" aria-hidden="true"></i>
+        </div>
+        ${simpleToggle({name:"deleteTokens",label:localize("EASYLOOT.Config.TokenHandling.DeleteLabel"),enabled:current.deleteTokens,hint:localize("EASYLOOT.Config.TokenHandling.DeleteHint")})}
+
+        <div class="el-section-title el-section-title-spaced">
+          <div><h2>${localize("EASYLOOT.Config.Appearance.Title")}</h2><p>${localize("EASYLOOT.Config.Appearance.Hint")}</p></div>
+          <i class="fas fa-image" aria-hidden="true"></i>
+        </div>
+        <div class="loot-icon-picker">
+          <div class="loot-icon-frame"><img class="loot-icon-preview" src="${escapeAttribute(current.lootIcon)}" alt="" width="88" height="88"></div>
+          <div class="loot-icon-controls">
+            <div class="el-field-label"><strong>${localize("EASYLOOT.Config.Appearance.Image")}</strong><small>${localize("EASYLOOT.Config.Appearance.ImageHint")}</small></div>
+            <file-picker name="lootIcon" type="imagevideo" value="${escapeAttribute(current.lootIcon)}"></file-picker>
+            <button type="button" class="loot-icon-reset" data-default-icon="${escapeAttribute(DEFAULT_LOOT_ICON)}">
+              <i class="fas fa-rotate-left" aria-hidden="true"></i>
+              ${localize("EASYLOOT.Actions.RestoreDefault")}
+            </button>
+          </div>
+        </div>
+        <div class="el-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>${localize("EASYLOOT.Config.Appearance.Note")}</span></div>
+      </section>
+    </div>`;
 }
 
 function setupConfigurationInteractions(root) {
@@ -3760,6 +3809,18 @@ function setupConfigurationInteractions(root) {
 
   if (!container || container.dataset.easyLootReady === "true") return;
   container.dataset.easyLootReady = "true";
+
+  const tabButtons = [...container.querySelectorAll("[data-el-tab]")];
+  const panels = [...container.querySelectorAll("[data-el-panel]")];
+  const activateTab = tabId => {
+    for (const button of tabButtons) {
+      const active = button.dataset.elTab === tabId;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+    }
+    for (const panel of panels) panel.classList.toggle("active", panel.dataset.elPanel === tabId);
+  };
+  for (const button of tabButtons) button.addEventListener("click", () => activateTab(button.dataset.elTab));
 
   const preview = container.querySelector(".loot-icon-preview");
   const picker = container.querySelector('[name="lootIcon"]');
@@ -3823,7 +3884,7 @@ async function openConfiguration() {
           resizable: true
         },
         position: {
-          width: Math.min(760, Math.max(560, window.innerWidth - 120))
+          width: Math.min(840, Math.max(600, window.innerWidth - 96))
         },
         content: `<div class="easy-loot-config">${fields}</div>`,
         buttons: [
@@ -3871,7 +3932,7 @@ async function openConfiguration() {
       render: html => setupConfigurationInteractions(html?.[0] ?? html),
       close: () => resolve(null)
     }, {
-      width: Math.min(760, Math.max(560, window.innerWidth - 120)),
+      width: Math.min(840, Math.max(600, window.innerWidth - 96)),
       resizable: true
     }).render(true);
   });
@@ -4279,7 +4340,7 @@ Hooks.once("ready", async () => {
       deleteTokens: options.deleteTokens ?? false
     }),
     ensureWorldMacros,
-    version: "1.0.0"
+    version: "1.0.1"
   });
 
   game.easyLoot = api;

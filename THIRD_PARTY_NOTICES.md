@@ -41,6 +41,10 @@ required for EasyLoot's functionality. Their names are used only to describe
 compatibility and dependencies. EasyLoot does not redistribute their code or
 assets.
 
+## Project-Provided Asset
+
+`assets/EasyLoot.png` is a project-provided visual distributed as part of the official EasyLoot package. It is not third-party Foundry or D&D artwork.
+
 ## Trademarks
 
 All third-party product names, module names, game names, and trademarks are the
