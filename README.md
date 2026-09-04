@@ -56,7 +56,7 @@ When the module is enabled, EasyLoot creates or updates two world macros:
 
 To generate loot manually:
 
-1. Open EasyLoot settings from the **EasyModules Hub** and adjust the configuration as needed.
+1. Open EasyLoot settings from the **EasyModules Hub** or from **Game Settings → Configure Settings → EasyLoot Configuration**, and adjust the configuration as needed.
 2. Select one or more creature tokens.
 3. Run the **EasyLoot** macro or use **Generate Loot** from the Hub.
 4. EasyLoot creates an Item Pile containing the curated loot.

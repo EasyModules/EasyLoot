@@ -12,6 +12,7 @@
 - Added the namespaced `flags.easy-loot.itemPileRole = "loot"` marker to EasyLoot-created pile Actors and scene Tokens for safe integration with companion modules.
 - Source-token deletion remains optional and occurs only after a new pile is created, populated, cleaned, and finalized successfully.
 - Existing worlds using the former automatic-death boolean setting are migrated automatically to the equivalent new mode.
+- Added native access to **EasyLoot Configuration** from Foundry's **Game Settings → Configure Settings**, while keeping the EasyModules Hub as the primary suite integration.
 - Updated release metadata, documentation, compatibility notes, and public API version for v1.0.2.
 
 ## 1.0.1 — Foundry v13/v14 Compatibility & Configuration Redesign

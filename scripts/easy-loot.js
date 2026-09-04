@@ -4529,7 +4529,25 @@ Hooks.on("createToken", tokenDocument => {
 
 Hooks.on("canvasReady", refreshAutomaticLootHpCache);
 
+const EasyLootSettingsMenuBase = globalThis.FormApplication ?? foundry?.applications?.api?.ApplicationV2;
+
+class EasyLootSettingsMenu extends EasyLootSettingsMenuBase {
+  render(_force = false, _options = {}) {
+    void openConfiguration();
+    return this;
+  }
+}
+
 Hooks.once("init", () => {
+  game.settings.registerMenu(MODULE_ID, "configurationMenu", {
+    name: localize("EASYLOOT.Config.WindowTitle"),
+    label: localize("EASYLOOT.Config.WindowTitle"),
+    hint: localize("EASYLOOT.Settings.ConfigurationHint"),
+    icon: "fas fa-sack-dollar",
+    type: EasyLootSettingsMenu,
+    restricted: true
+  });
+
   game.settings.register(MODULE_ID, "lootConfiguration", {
     name: localize("EASYLOOT.Config.WindowTitle"),
     hint: localize("EASYLOOT.Settings.ConfigurationHint"),
