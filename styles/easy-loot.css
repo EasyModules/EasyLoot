@@ -584,3 +584,13 @@
   .loot-icon-picker { grid-template-columns: 1fr; }
   .loot-icon-frame { width: 92px; height: 92px; }
 }
+
+/* Compact field styling used by select-based configuration controls. */
+.easy-loot-config .el-field-stack {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.easy-loot-config .el-field-stack select {
+  width: 100%;
+}

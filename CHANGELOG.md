@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 — Automatic Loot & Safer Generation
+
+- Added optional automatic loot generation with three modes: **Off**, **Immediately on Death**, and **When Combat Ends**. Automatic generation remains disabled by default.
+- **Immediately on Death** triggers when an eligible creature's HP crosses from above 0 to 0 or lower.
+- **When Combat Ends** processes eligible combatants that are still at 0 HP or lower when the encounter is ended.
+- Improved Item Piles generation flow and source-token handling for more reliable loot creation.
+- Added hard protection for player characters and Actors owned by non-GM users in both manual and automatic generation.
+- Automatic generation conservatively skips linked Actors to avoid ambiguous multi-token duplication; they can still be processed manually.
+- Added deterministic single-GM execution safeguards so automatic events do not create duplicate loot piles when multiple GMs are connected.
+- Added the namespaced `flags.easy-loot.itemPileRole = "loot"` marker to EasyLoot-created pile Actors and scene Tokens for safe integration with companion modules.
+- Source-token deletion remains optional and occurs only after a new pile is created, populated, cleaned, and finalized successfully.
+- Existing worlds using the former automatic-death boolean setting are migrated automatically to the equivalent new mode.
+- Updated release metadata, documentation, compatibility notes, and public API version for v1.0.2.
+
 ## 1.0.1 — Foundry v13/v14 Compatibility & Configuration Redesign
 
 - Completely rebuilt the EasyLoot configuration window to match the modern EasyModules visual language used by EasyWounds and EasyTraps.

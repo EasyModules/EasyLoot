@@ -1,4 +1,4 @@
-# EasyLoot 1.0.1 Compatibility Assessment
+# EasyLoot 1.0.2 Compatibility Assessment
 
 ## Scope
 
@@ -37,7 +37,8 @@ This document evaluates resilience against minor updates, major Foundry releases
 
 **Lower risk**
 
-- Required APIs are checked before any source token is modified.
+- Required APIs are checked before any source token is deleted.
+- EasyLoot-created piles are identified through the namespaced `flags.easy-loot.itemPileRole = "loot"` metadata written to both Actor and Token; integrations can read this flag without taking ownership of the Item Piles workflow.
 - Source-token deletion occurs only after pile creation, cleanup, item transfer, currency transfer, and final appearance enforcement succeed.
 - Incomplete piles and source tokens are preserved on error for inspection.
 
@@ -77,7 +78,7 @@ This document evaluates resilience against minor updates, major Foundry releases
 ## Required regression checks before increasing verified versions
 
 1. Generate loot from a mundane humanoid with two identical carried items.
-2. Generate loot from a creature that produces no entries and no currency; confirm the token remains.
+2. Generate loot from a creature that produces no entries and no currency with token deletion both disabled and enabled; confirm no empty pile is created and source-token handling follows the configured deletion option.
 3. Run normal generation and Test Possible Loot concurrently on different tokens.
 4. Generate potions, supplies, valuables, narrative items, and a spell scroll.
 5. Test with deletion enabled and disabled.
@@ -86,3 +87,5 @@ This document evaluates resilience against minor updates, major Foundry releases
 8. Test exact and fallback item matching with multiple Item compendiums enabled.
 9. Open, save, cancel, and close configuration through DialogV2.
 10. Confirm both managed macros are created or updated without duplicates.
+11. Test **Immediately on Death** with an eligible unlinked NPC and confirm only one GM generates the pile.
+12. Test **When Combat Ends** with an eligible 0 HP unlinked NPC and confirm living, linked, and player-owned actors are skipped appropriately.

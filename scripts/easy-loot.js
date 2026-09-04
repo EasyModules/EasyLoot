@@ -1,5 +1,5 @@
 /*
- * EasyLoot v1.0.1
+ * EasyLoot v1.0.2
  * Foundry Virtual Tabletop v13–v14 | D&D 5e 5.3+ | Item Piles 3.3+
  *
  * Generates thematic loot, preserves eligible carried equipment, creates an
@@ -125,6 +125,7 @@ const DEFAULT_RUN_OPTIONS = Object.freeze({
   supplies: true,
   miscellaneous: true,
   carryingItems: true,
+  automaticLootMode: "off",
   deleteTokens: true,
   lootIcon: DEFAULT_LOOT_ICON
 });
@@ -3075,7 +3076,8 @@ async function createEmptyPile(token, { placeBelow = false, lootIcon = getLootIc
       sourceTokenId: token.id,
       sourceActorId:
         token.actor?.id ?? null,
-      sourceName: token.name
+      sourceName: token.name,
+      itemPileRole: "loot"
     }
   };
 
@@ -3160,6 +3162,60 @@ async function createEmptyPile(token, { placeBelow = false, lootIcon = getLootIc
     });
 
   return resolvePileToken(result);
+}
+
+
+function hasNonGmOwner(actor) {
+  if (!actor) return false;
+  if (actor.hasPlayerOwner === true) return true;
+
+  const ownership = actor.ownership ?? {};
+  const ownerLevel = CONST.DOCUMENT_OWNERSHIP_LEVELS?.OWNER ?? 3;
+  return Object.entries(ownership).some(([userId, level]) => {
+    if (userId === "default" || Number(level) < ownerLevel) return false;
+    const user = game.users?.get(userId);
+    return Boolean(user && !user.isGM);
+  });
+}
+
+function isProtectedPlayerToken(token) {
+  const actor = token?.actor;
+  if (!actor) return false;
+  return actor.type === "character" || hasNonGmOwner(actor);
+}
+
+function easyLootPileMetadata(sourceToken, { generated = true } = {}) {
+  return {
+    sourceTokenId: sourceToken?.id ?? null,
+    sourceActorId: sourceToken?.actor?.id ?? null,
+    sourceName: sourceToken?.name ?? null,
+    itemPileRole: "loot",
+    generated: Boolean(generated)
+  };
+}
+
+async function markEasyLootPile(pile, sourceToken, options = {}) {
+  const tokenDocument = getPileTokenDocument(pile);
+  const actor = getPileActor(pile);
+  const metadata = easyLootPileMetadata(sourceToken, options);
+
+  if (tokenDocument?.setFlag) {
+    for (const [key, value] of Object.entries(metadata)) {
+      await tokenDocument.setFlag(MODULE_ID, key, value);
+    }
+  }
+
+  if (actor?.setFlag) {
+    for (const [key, value] of Object.entries(metadata)) {
+      try {
+        await actor.setFlag(MODULE_ID, key, value);
+      } catch (error) {
+        console.debug(`EasyLoot | Could not mirror ${key} flag to the pile actor.`, error);
+      }
+    }
+  }
+
+  return pile;
 }
 
 function getPileActor(pile) {
@@ -3387,6 +3443,11 @@ function normalizeRunOptions(options = {}) {
     supplies: options.supplies ?? DEFAULT_RUN_OPTIONS.supplies,
     miscellaneous: options.miscellaneous ?? DEFAULT_RUN_OPTIONS.miscellaneous,
     carryingItems: options.carryingItems ?? DEFAULT_RUN_OPTIONS.carryingItems,
+    automaticLootMode: ["off", "death", "combat-end"].includes(options.automaticLootMode)
+      ? options.automaticLootMode
+      : options.automaticLootOnDeath === true
+        ? "death"
+        : DEFAULT_RUN_OPTIONS.automaticLootMode,
     deleteTokens: options.deleteTokens ?? DEFAULT_RUN_OPTIONS.deleteTokens,
     lootIcon: normalizeLootIcon(options.lootIcon ?? DEFAULT_RUN_OPTIONS.lootIcon)
   };
@@ -3659,6 +3720,7 @@ function readConfigurationForm(root) {
     supplies: has("supplies"),
     miscellaneous: has("miscellaneous"),
     carryingItems: has("carryingItems"),
+    automaticLootMode: root?.querySelector?.('[name="automaticLootMode"]')?.value ?? "off",
     deleteTokens: has("deleteTokens"),
     lootIcon: root?.querySelector?.('[name="lootIcon"]')?.value
       ?? root?.querySelector?.('[name="lootIcon"]')?.getAttribute?.("value")
@@ -3777,6 +3839,17 @@ function buildConfigurationFields(current) {
         <div class="el-section-title">
           <div><span class="el-kicker">${localize("EASYLOOT.Config.Tabs.Token")}</span><h2>${localize("EASYLOOT.Config.TokenHandling.Title")}</h2><p>${localize("EASYLOOT.Config.TokenHandling.Intro")}</p></div>
           <i class="fas fa-chess-pawn" aria-hidden="true"></i>
+        </div>
+        <div class="el-field-stack">
+          <label class="el-field-label" for="easy-loot-automatic-mode">
+            <strong>${localize("EASYLOOT.Config.TokenHandling.AutomaticModeLabel")}</strong>
+            <small>${localize("EASYLOOT.Config.TokenHandling.AutomaticModeHint")}</small>
+          </label>
+          <select id="easy-loot-automatic-mode" name="automaticLootMode">
+            <option value="off" ${current.automaticLootMode === "off" ? "selected" : ""}>${localize("EASYLOOT.Config.TokenHandling.AutomaticModeOff")}</option>
+            <option value="death" ${current.automaticLootMode === "death" ? "selected" : ""}>${localize("EASYLOOT.Config.TokenHandling.AutomaticModeDeath")}</option>
+            <option value="combat-end" ${current.automaticLootMode === "combat-end" ? "selected" : ""}>${localize("EASYLOOT.Config.TokenHandling.AutomaticModeCombatEnd")}</option>
+          </select>
         </div>
         ${simpleToggle({name:"deleteTokens",label:localize("EASYLOOT.Config.TokenHandling.DeleteLabel"),enabled:current.deleteTokens,hint:localize("EASYLOOT.Config.TokenHandling.DeleteHint")})}
 
@@ -4052,6 +4125,12 @@ async function generateLoot({
         );
       }
 
+      if (isProtectedPlayerToken(token)) {
+        skippedCount++;
+        ui.notifications.warn(format("EASYLOOT.Notifications.PlayerProtected", { name: token.name }));
+        continue;
+      }
+
       const cr =
         normalizeCR(
           actor.system?.details?.cr
@@ -4156,45 +4235,14 @@ async function generateLoot({
         continue;
       }
 
-      /*
-       * Create the empty pile first.
-       */
-      pile =
-        await createEmptyPile(token, { placeBelow: !shouldDeleteTokens, lootIcon: runOptions.lootIcon });
-
-      if (!pile) {
-        throw new Error(
-          "The Item Pile could not be created."
-        );
-      }
-
-      /*
-       * Remove inherited conditions, overlays, and combat state.
-       */
+      pile = await createEmptyPile(token, { placeBelow: !shouldDeleteTokens, lootIcon: runOptions.lootIcon });
+      if (!pile) throw new Error("The Item Pile could not be created.");
       await cleanPileState(pile);
-
-      /*
-       * Add items explicitly through the Item Piles API.
-       */
-      await addItemsToPile(
-        pile,
-        entries
-      );
-
-      /*
-       * Add currency after the items.
-       */
-      await addCoinsToPile(
-        pile,
-        coins
-      );
-
+      await addItemsToPile(pile, entries);
+      await addCoinsToPile(pile, coins);
       await enforcePileAppearance(pile, runOptions.lootIcon);
+      await markEasyLootPile(pile, token, { generated: true });
 
-
-      /*
-       * Delete the source token only after successful pile creation.
-       */
       if (shouldDeleteTokens) {
         await token.document.delete();
       }
@@ -4301,6 +4349,186 @@ async function ensureWorldMacros() {
   }
 }
 
+
+// ============================================================
+// AUTOMATIC LOOT ON DEATH
+// ============================================================
+
+const automaticDeathHpCache = new Map();
+const automaticDeathProcessing = new Set();
+const combatEndSnapshots = new Map();
+
+function actorHpValue(actor) {
+  const value = Number(actor?.system?.attributes?.hp?.value);
+  return Number.isFinite(value) ? value : null;
+}
+
+function updateTouchesHpValue(changes) {
+  if (!changes || typeof changes !== "object") return false;
+  return foundry.utils.hasProperty(changes, "system.attributes.hp.value");
+}
+
+function isAutomaticLootExecutor() {
+  if (!game.user?.isGM) return false;
+
+  const activeGm = game.users?.activeGM;
+  if (activeGm) return activeGm.id === game.user.id;
+
+  const activeGms = [...(game.users ?? [])]
+    .filter(user => user?.active && user?.isGM)
+    .sort((left, right) => String(left.id).localeCompare(String(right.id)));
+
+  return activeGms[0]?.id === game.user.id;
+}
+
+function rememberAutomaticLootActorHp(actor) {
+  if (!actor?.uuid) return;
+  const hp = actorHpValue(actor);
+  if (hp === null) return;
+  automaticDeathHpCache.set(actor.uuid, hp);
+}
+
+function refreshAutomaticLootHpCache() {
+  if (!canvas?.ready) return;
+  for (const token of canvas.tokens?.placeables ?? []) {
+    rememberAutomaticLootActorHp(token?.actor);
+  }
+}
+
+function getCanvasTokensForActor(actor) {
+  if (!actor || !canvas?.ready) return [];
+
+  const syntheticTokenDocument = actor.token;
+  if (syntheticTokenDocument?.object) return [syntheticTokenDocument.object];
+
+  return [...(canvas.tokens?.placeables ?? [])]
+    .filter(token => token?.actor?.id === actor.id);
+}
+
+async function processAutomaticLootDeath(actor, previousHp) {
+  if (!isAutomaticLootExecutor()) return;
+
+  const configuration = getSavedConfiguration();
+  if (configuration.automaticLootMode !== "death") return;
+
+  const currentHp = actorHpValue(actor);
+  if (previousHp === null || currentHp === null) return;
+  if (!(previousHp > 0 && currentHp <= 0)) return;
+
+  const candidates = getCanvasTokensForActor(actor);
+  if (!candidates.length) return;
+
+  // Linked Actors can back multiple scene tokens. A single HP change may therefore
+  // represent more than one token, so automatic generation stays conservative.
+  if (candidates.some(token => token?.document?.actorLink)) {
+    console.warn(
+      `EasyLoot | Automatic loot skipped for linked Actor "${actor.name}". ` +
+      "Use manual generation for linked tokens."
+    );
+    return;
+  }
+
+  for (const token of candidates) {
+    if (!token?.document?.uuid) continue;
+
+    const key = token.document.uuid;
+    if (automaticDeathProcessing.has(key)) continue;
+    if (isProtectedPlayerToken(token)) continue;
+
+    automaticDeathProcessing.add(key);
+    try {
+      await generateLoot({ tokens: [token] });
+    } catch (error) {
+      console.error(`EasyLoot | Automatic loot failed for "${token.name}".`, error);
+    } finally {
+      automaticDeathProcessing.delete(key);
+    }
+  }
+}
+
+Hooks.on("updateActor", (actor, changes) => {
+  if (!updateTouchesHpValue(changes)) return;
+
+  const previousHp = automaticDeathHpCache.get(actor.uuid);
+  rememberAutomaticLootActorHp(actor);
+  if (previousHp === undefined) return;
+
+  void processAutomaticLootDeath(actor, previousHp);
+});
+
+function snapshotCombatEndCandidates(combat) {
+  if (!combat?.id || !isAutomaticLootExecutor()) return;
+
+  const configuration = getSavedConfiguration();
+  if (configuration.automaticLootMode !== "combat-end") return;
+
+  const tokens = [];
+  for (const combatant of combat.combatants ?? []) {
+    const tokenDocument = combatant?.token;
+    const token = tokenDocument?.object ?? canvas.tokens?.get(tokenDocument?.id ?? combatant?.tokenId);
+    if (!token?.actor || !token?.document?.uuid) continue;
+    tokens.push(token);
+  }
+
+  combatEndSnapshots.set(combat.id, tokens);
+}
+
+async function processCombatEndLoot(combat) {
+  if (!combat?.id || !isAutomaticLootExecutor()) return;
+
+  const candidates = combatEndSnapshots.get(combat.id) ?? [];
+  combatEndSnapshots.delete(combat.id);
+  if (!candidates.length) return;
+
+  const configuration = getSavedConfiguration();
+  if (configuration.automaticLootMode !== "combat-end") return;
+
+  for (const token of candidates) {
+    const actor = token?.actor;
+    const document = token?.document;
+    if (!actor || !document?.uuid) continue;
+    if (isProtectedPlayerToken(token)) continue;
+
+    // Linked Actors can represent more than one token. Keep automatic generation
+    // conservative and require manual generation for these cases.
+    if (document.actorLink) {
+      console.warn(
+        `EasyLoot | End-of-combat loot skipped for linked Actor "${actor.name}". ` +
+        "Use manual generation for linked tokens."
+      );
+      continue;
+    }
+
+    if ((actorHpValue(actor) ?? 1) > 0) continue;
+
+    const key = document.uuid;
+    if (automaticDeathProcessing.has(key)) continue;
+
+    automaticDeathProcessing.add(key);
+    try {
+      await generateLoot({ tokens: [token] });
+    } catch (error) {
+      console.error(`EasyLoot | End-of-combat loot failed for "${token.name}".`, error);
+    } finally {
+      automaticDeathProcessing.delete(key);
+    }
+  }
+}
+
+Hooks.on("preDeleteCombat", combat => {
+  snapshotCombatEndCandidates(combat);
+});
+
+Hooks.on("deleteCombat", combat => {
+  void processCombatEndLoot(combat);
+});
+
+Hooks.on("createToken", tokenDocument => {
+  rememberAutomaticLootActorHp(tokenDocument?.actor);
+});
+
+Hooks.on("canvasReady", refreshAutomaticLootHpCache);
+
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, "lootConfiguration", {
     name: localize("EASYLOOT.Config.WindowTitle"),
@@ -4323,6 +4551,28 @@ Hooks.on("createCompendium", clearItemLookupCaches);
 Hooks.on("deleteCompendium", clearItemLookupCaches);
 
 Hooks.once("ready", async () => {
+  if (game.user?.isGM) {
+    try {
+      const rawConfiguration = game.settings.get(MODULE_ID, "lootConfiguration") ?? {};
+      const needsMigration =
+        Object.prototype.hasOwnProperty.call(rawConfiguration, "lootRepresentation") ||
+        Object.prototype.hasOwnProperty.call(rawConfiguration, "automaticLootOnDeath") ||
+        !["off", "death", "combat-end"].includes(rawConfiguration.automaticLootMode);
+
+      if (needsMigration) {
+        await game.settings.set(
+          MODULE_ID,
+          "lootConfiguration",
+          normalizeRunOptions(rawConfiguration)
+        );
+      }
+    } catch (error) {
+      console.warn("EasyLoot | Could not migrate legacy loot configuration.", error);
+    }
+  }
+
+  refreshAutomaticLootHpCache();
+
   const api = Object.freeze({
     generate: generateLoot,
     generateLoot,
@@ -4340,7 +4590,7 @@ Hooks.once("ready", async () => {
       deleteTokens: options.deleteTokens ?? false
     }),
     ensureWorldMacros,
-    version: "1.0.1"
+    version: "1.0.2"
   });
 
   game.easyLoot = api;

@@ -4,7 +4,7 @@ Follow for more... https://www.patreon.com/EasyModules
 
 EasyLoot is a free module in the **EasyModules** suite for Foundry Virtual Tabletop. It generates immersive, configurable loot tailored to each creature's name, type, family, role, and Challenge Rating, allowing Game Masters to keep encounters moving without manually preparing every reward.
 
-EasyLoot preserves eligible equipment carried by the creature while filtering attacks, spells, skills, and other non-loot data. Generated rewards are converted into interactive piles through **Item Piles**, ready for players to inspect and collect.
+EasyLoot preserves eligible equipment carried by the creature while filtering attacks, spells, skills, and other non-loot data. Generated rewards are placed in an interactive loot pile through **Item Piles**, ready for players to inspect and collect.
 
 ## Features
 
@@ -14,9 +14,15 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 - Preservation of eligible carried equipment with automatic filtering of non-loot entries.
 - Creature-specific rules and exceptions for thematic results.
 - Adjustable global Wealth Level.
-- Optional deletion of the original token after successful pile creation.
+- Interactive Item Piles for generated loot and preserved eligible equipment.
+- Optional deletion of the original token after the new loot pile has been created successfully.
+- Optional automatic loot generation **Immediately on Death** or **When Combat Ends**, disabled by default.
+- Player characters and Actors owned by non-GM users are protected from EasyLoot processing.
+- Conservative automatic handling of linked Actors to avoid ambiguous multi-token duplication.
+- Single-GM automatic execution safeguards to prevent duplicate piles when multiple GMs are connected.
 - Managed macros for normal generation and contextual loot-pool testing.
 - Native Item Piles interaction, including its supported item and currency collection workflow.
+- Namespaced pile metadata for safe integrations with other EasyModules.
 - Centralized configuration and launch controls through the EasyModules Hub.
 
 ## Requirements
@@ -46,16 +52,34 @@ Enable **EasyLoot** in a D&D 5e world. Foundry will prompt you to install or ena
 When the module is enabled, EasyLoot creates or updates two world macros:
 
 - **EasyLoot** — Generates randomized contextual loot using the saved configuration.
-- **EasyLoot – Test Possible Loot** — Forces eligible chances for the selected creature while respecting its detected profiles, modifiers, families, enabled categories, and item selections. It is intended for inspecting that creature's contextual loot pool.
+- **EasyLoot – Test Possible Loot** — Forces eligible chances for the selected creature while respecting its detected profiles, modifiers, families, enabled categories, and item selections. It is intended for inspecting that creature's contextual loot pool and does not delete the source token by default.
 
-To generate loot:
+To generate loot manually:
 
 1. Open EasyLoot settings from the **EasyModules Hub** and adjust the configuration as needed.
 2. Select one or more creature tokens.
 3. Run the **EasyLoot** macro or use **Generate Loot** from the Hub.
-4. EasyLoot creates an interactive Item Pile, transfers eligible items and generated currency, removes inherited token effects, and optionally deletes the original token after successful completion.
+4. EasyLoot creates an Item Pile containing the curated loot.
+5. If **Delete the original token after loot is generated** is enabled, the source token is removed only after pile creation and population complete successfully.
 
-If a creature generates no loot, the token is deleted only when token deletion is enabled.
+Creatures that generate no items and no currency do not create empty piles. Source-token handling still follows the configured deletion option.
+
+## Automatic Loot
+
+Automatic generation is optional and defaults to **Off**. It uses Foundry document hooks and does not require Midi-QOL.
+
+- **Off** — EasyLoot only runs when invoked manually.
+- **Immediately on Death** — Generates loot when an eligible creature's HP changes from above 0 to 0 or lower.
+- **When Combat Ends** — Waits until the Combat document is ended, then processes eligible combatants that are still at 0 HP or lower.
+
+Automatic processing is intentionally conservative:
+
+- Player characters and Actors owned by non-GM users are never processed automatically.
+- Linked Actors are skipped because one Actor may represent multiple scene tokens; they remain available for manual generation.
+- When multiple GMs are connected, only one active GM executes an automatic loot event.
+- The configured source-token deletion option is respected after successful pile creation.
+
+Worlds using the older automatic-death boolean setting are migrated automatically to the equivalent new mode.
 
 ## Loot Intelligence
 
@@ -98,6 +122,7 @@ EasyLoot isolates its external integrations behind compatibility boundaries:
 
 - Foundry dialogs prefer `DialogV2` and retain a legacy `Dialog` fallback.
 - Item Piles APIs are validated before source tokens are modified.
+- EasyLoot-created piles carry `flags.easy-loot.itemPileRole = "loot"` on both their Actor and scene Token so companion modules can identify their origin without patching Item Piles internals.
 - D&D 5e spell-scroll conversion is detected at runtime.
 - Compendium indexes are cached per cycle and invalidated when relevant Items or compendiums change.
 - Exact item-name matches are preferred, with conservative word-boundary fallback matching.

@@ -17,7 +17,7 @@
   "EASYLOOT.Config.OtherDrops.CarryingItems": "Items carried by the creature",
   "EASYLOOT.Config.TokenHandling.Title": "Token Handling",
   "EASYLOOT.Config.TokenHandling.DeleteLabel": "Delete the original token after loot is generated",
-  "EASYLOOT.Config.TokenHandling.DeleteHint": "When enabled, the original token is deleted after a pile is created or when it generates no loot. When disabled, empty tokens remain in place.",
+  "EASYLOOT.Config.TokenHandling.DeleteHint": "When enabled, the original token is deleted only after the new loot pile is created successfully.",
   "EASYLOOT.Actions.Cancel": "Cancel",
   "EASYLOOT.Actions.SaveConfiguration": "Save Configuration",
   "EASYLOOT.Notifications.ConfigurationSaved": "Configuration saved successfully.",
@@ -253,9 +253,15 @@
   "EASYLOOT.Config.OtherDrops.MiscellaneousHint": "Allow additional mundane objects from the contextual utility pool.",
   "EASYLOOT.Config.Catalog.NarrativeIntro": "Optional story-facing loot. Fine-tune each pool to keep only the flavor you want at your table.",
   "EASYLOOT.Config.Catalog.NarrativeItemsHint": "Allow flavorful possessions that add personality without requiring a plot hook.",
-  "EASYLOOT.Config.TokenHandling.Intro": "Choose what happens to the defeated creature after the Item Pile is created.",
-  "EASYLOOT.Config.Appearance.Hint": "Choose the image EasyLoot uses when it creates a loot pile.",
+  "EASYLOOT.Config.TokenHandling.Intro": "Control how EasyLoot creates separate loot bags and when automatic loot generation should run.",
+  "EASYLOOT.Config.Appearance.Hint": "Choose the image EasyLoot uses for generated loot piles.",
   "EASYLOOT.Config.Appearance.Image": "Loot pile image",
   "EASYLOOT.Config.Appearance.ImageHint": "Use a Foundry-accessible image or video path. The preview updates immediately.",
-  "EASYLOOT.Config.Appearance.Note": "This only changes the pile's presentation. Loot generation rules and Item Piles behavior are unchanged."
+  "EASYLOOT.Config.Appearance.Note": "This image is used for EasyLoot-generated loot piles.",
+  "EASYLOOT.Notifications.PlayerProtected": "{name} was skipped because player-controlled characters and actors are protected from EasyLoot.",
+  "EASYLOOT.Config.TokenHandling.AutomaticModeLabel": "Automatic loot",
+  "EASYLOOT.Config.TokenHandling.AutomaticModeHint": "Choose when EasyLoot should generate separate loot bags automatically. Off is the default. When Combat Ends processes eligible combatants that are still at 0 HP or lower when the encounter is ended.",
+  "EASYLOOT.Config.TokenHandling.AutomaticModeOff": "Off",
+  "EASYLOOT.Config.TokenHandling.AutomaticModeDeath": "Immediately on Death",
+  "EASYLOOT.Config.TokenHandling.AutomaticModeCombatEnd": "When Combat Ends"
 }
