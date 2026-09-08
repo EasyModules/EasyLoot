@@ -1,4 +1,4 @@
-# EasyLoot 1.0.2 Compatibility Assessment
+# EasyLoot 1.0.3 Compatibility Assessment
 
 ## Scope
 
@@ -24,6 +24,8 @@ This document evaluates resilience against minor updates, major Foundry releases
 **Lower risk**
 
 - Item and actor properties are read through guarded paths and normalization helpers.
+- D&D 5e 5.3+ NPC equipment marked with the native `gear` property is resolved through `system.asGear()` when available, matching the system's supported 2024 NPC Gear workflow.
+- The previous carried-item resolver remains available as a fallback for 2014, homebrew, imported, and third-party Actors that do not expose native Gear.
 - Natural-weapon detection checks multiple known schema locations.
 - Spell-scroll generation checks whether `CONFIG.Item.documentClass.createScrollFromSpell` exists before calling it.
 
@@ -39,7 +41,7 @@ This document evaluates resilience against minor updates, major Foundry releases
 
 - Required APIs are checked before any source token is deleted.
 - EasyLoot-created piles are identified through the namespaced `flags.easy-loot.itemPileRole = "loot"` metadata written to both Actor and Token; integrations can read this flag without taking ownership of the Item Piles workflow.
-- Source-token deletion occurs only after pile creation, cleanup, item transfer, currency transfer, and final appearance enforcement succeed.
+- For eligible creatures that create a pile, source-token deletion occurs only after pile creation, cleanup, item transfer, currency transfer, and final appearance enforcement succeed. Intentionally skipped no-loot creature types continue to follow the configured source-token deletion rule.
 - Incomplete piles and source tokens are preserved on error for inspection.
 
 **Remaining risk**
@@ -54,8 +56,9 @@ This document evaluates resilience against minor updates, major Foundry releases
 - Only one index build can run at a time. Concurrent callers share the same promise.
 - Failed lookups are cached.
 - Caches are invalidated when world Items or compendiums are created/deleted and when world Items change.
-- Exact matches are preferred. Partial matching requires complete word matches, reducing accidental selections such as unrelated items containing a short substring.
-- World Items remain intentionally preferred for normal lookup; canonical carried equipment intentionally prefers compendiums to avoid copying modified world Items.
+- Exact matches are always resolved before partial matches. Exact World Items have first priority, followed by exact compendium matches; only then are safe partial matches considered.
+- This prevents custom items such as `Everburning Torch` from shadowing the standard `Torch` while still allowing a GM to intentionally override a standard item with a World Item of the exact expected name.
+- Canonical carried-equipment fallback intentionally prefers compendiums to avoid copying modified world Items.
 
 **Remaining risk**
 
@@ -78,14 +81,16 @@ This document evaluates resilience against minor updates, major Foundry releases
 ## Required regression checks before increasing verified versions
 
 1. Generate loot from a mundane humanoid with two identical carried items.
-2. Generate loot from a creature that produces no entries and no currency with token deletion both disabled and enabled; confirm no empty pile is created and source-token handling follows the configured deletion option.
+2. Generate loot from an eligible creature that produces no entries and no currency with token deletion both disabled and enabled; confirm an empty searchable pile is created, remains present, and source-token handling follows the configured deletion option.
 3. Run normal generation and Test Possible Loot concurrently on different tokens.
 4. Generate potions, supplies, valuables, narrative items, and a spell scroll.
 5. Test with deletion enabled and disabled.
 6. Confirm pile image on Actor, prototype token, and scene token.
 7. Disable each dependency in turn and confirm no token is modified.
-8. Test exact and fallback item matching with multiple Item compendiums enabled.
+8. Test exact and fallback item matching with multiple Item compendiums enabled, including a World Item named `Everburning Torch` while resolving the standard `Torch`.
 9. Open, save, cancel, and close configuration through DialogV2.
 10. Confirm both managed macros are created or updated without duplicates.
 11. Test **Immediately on Death** with an eligible unlinked NPC and confirm only one GM generates the pile.
 12. Test **When Combat Ends** with an eligible 0 HP unlinked NPC and confirm living, linked, and player-owned actors are skipped appropriately.
+13. Test at least two 2024 NPCs with native `gear` items and confirm their carried weapons/equipment are converted through the D&D 5e Gear workflow.
+14. Test a Beast such as Bear and an ordinary Elemental and confirm no pile is created and the explicit skip notification is shown.

@@ -11,7 +11,7 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 - Contextual loot based on creature identity, type, family, role, and Challenge Rating.
 - Modern tabbed configuration interface with the same visual language as the current EasyModules suite.
 - Configurable currency, valuables, supplies, tools, miscellaneous items, narrative hooks, potions, and spell scrolls.
-- Preservation of eligible carried equipment with automatic filtering of non-loot entries.
+- Preservation of eligible carried equipment with native D&D 5e 5.3+ NPC Gear support and automatic filtering of non-loot entries.
 - Creature-specific rules and exceptions for thematic results.
 - Adjustable global Wealth Level.
 - Interactive Item Piles for generated loot and preserved eligible equipment.
@@ -85,7 +85,7 @@ Worlds using the older automatic-death boolean setting are migrated automaticall
 
 EasyLoot combines structured creature data with words found in the actor's name. Creature families establish the main loot identity, while roles such as Captain, Shaman, Alchemist, Herbalist, or Smith can add lower-weight secondary profiles. This supports official and third-party variants without requiring an exact actor-name match.
 
-Beasts and ordinary Elementals do not generate loot. Intelligent genie families such as Djinni, Efreeti, Dao, and Marid are handled as explicit exceptions.
+Beasts and ordinary Elementals do not generate loot. Intelligent genie families such as Djinni, Efreeti, Dao, and Marid are handled as explicit exceptions. Eligible creatures that simply roll no items or currency still create an empty searchable loot pile.
 
 ## Currency and Wealth
 
@@ -116,7 +116,7 @@ The legacy `game.autoLoot` alias remains available for backward compatibility.
 
 ## Compatibility
 
-EasyLoot supports Foundry VTT v13 through v14 and is verified against v14.364. The v13 compatibility path uses the same guarded public APIs and fallbacks.
+EasyLoot supports Foundry VTT v13 through v14 and is verified against v14.364. D&D 5e 5.3+ NPC Gear is resolved through the system-supported Gear API when available, with guarded fallbacks for older or third-party Actors. The v13 compatibility path uses the same guarded public APIs and fallbacks.
 
 EasyLoot isolates its external integrations behind compatibility boundaries:
 

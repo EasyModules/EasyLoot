@@ -110,7 +110,7 @@
   "EASYLOOT.Config.OtherDrops.SpellScrollsHint": "Only spells known by the creature.",
   "EASYLOOT.Config.Appearance.Title": "Custom Loot Appearance",
   "EASYLOOT.Actions.RestoreDefault": "Restore Default",
-  "EASYLOOT.Notifications.NoLootGenerated": "No loot pile was created for {count} selected token(s). Empty source tokens followed the configured deletion rule.",
+  "EASYLOOT.Notifications.NoLootGenerated": "No loot was generated for {count} selected token(s).",
   "EASYLOOT.Config.Currency.Primary": "Primary currency",
   "EASYLOOT.Config.Currency.PrimaryHint": "The preferred denomination for most of the treasure value.",
   "EASYLOOT.Config.Currency.NoPrimary": "No primary currency",
@@ -263,5 +263,7 @@
   "EASYLOOT.Config.TokenHandling.AutomaticModeHint": "Choose when EasyLoot should generate separate loot bags automatically. Off is the default. When Combat Ends processes eligible combatants that are still at 0 HP or lower when the encounter is ended.",
   "EASYLOOT.Config.TokenHandling.AutomaticModeOff": "Off",
   "EASYLOOT.Config.TokenHandling.AutomaticModeDeath": "Immediately on Death",
-  "EASYLOOT.Config.TokenHandling.AutomaticModeCombatEnd": "When Combat Ends"
+  "EASYLOOT.Config.TokenHandling.AutomaticModeCombatEnd": "When Combat Ends",
+  "EASYLOOT.Notifications.CreatureTypeSkipped": "EasyLoot skipped {name}: this creature type does not generate loot.",
+  "EASYLOOT.Notifications.IncorporealSkipped": "EasyLoot skipped {name}: incorporeal creatures do not generate physical loot."
 }

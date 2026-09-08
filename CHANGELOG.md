@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3 — 2024 NPC Gear & Loot Reliability
+
+- Added native D&D 5e 5.3+ NPC Gear handling for 2024 monsters by honoring the `gear` property and using the system-provided `system.asGear()` conversion when available.
+- Preserved the legacy carried-item resolver as a fallback for 2014, homebrew, imported, and third-party Actors.
+- Fixed item lookup priority so an exact compendium match beats a partial World Item match; for example, a custom `Everburning Torch` no longer replaces the standard `Torch` drop.
+- Eligible creatures now create a searchable empty loot pile when a valid loot roll produces no items or currency. Empty piles disable Item Piles' `deleteWhenEmpty` behavior so they remain available for inspection.
+- Beasts and ordinary Elementals continue to be intentionally skipped and now report a clear informational message such as `EasyLoot skipped Bear: this creature type does not generate loot.`
+- Incorporeal creatures now receive a similarly explicit informational skip message instead of being included in a generic no-loot warning.
+- Removed the generic no-loot warning for normal zero-result rolls because those rolls now create an empty pile.
+
 ## 1.0.2 — Automatic Loot & Safer Generation
 
 - Added optional automatic loot generation with three modes: **Off**, **Immediately on Death**, and **When Combat Ends**. Automatic generation remains disabled by default.

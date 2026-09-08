@@ -1,5 +1,5 @@
 /*
- * EasyLoot v1.0.2
+ * EasyLoot v1.0.3
  * Foundry Virtual Tabletop v13–v14 | D&D 5e 5.3+ | Item Piles 3.3+
  *
  * Generates thematic loot, preserves eligible carried equipment, creates an
@@ -1638,8 +1638,12 @@ async function findItemDocument(
     ? names
     : [names];
 
+  const wantedNames = candidates
+    .map(normalizeName)
+    .filter(Boolean);
+
   const cacheKey = JSON.stringify({
-    names: candidates.map(normalizeName),
+    names: wantedNames,
     type,
     partial
   });
@@ -1648,17 +1652,50 @@ async function findItemDocument(
     return itemCache.get(cacheKey);
   }
 
-  const wantedNames =
-    candidates.map(normalizeName);
-
   const typeMatches = item =>
     !type || item.type === type;
 
-  /* Search world Items first, preferring exact and then safe word-boundary matches. */
+  /*
+   * Exact matches always beat partial matches, regardless of source.
+   * A custom world Item such as "Everburning Torch" must never shadow
+   * an exact compendium Item named "Torch". Exact world Items still
+   * intentionally have the highest priority so GMs can override a
+   * canonical item by giving their own Item the exact expected name.
+   */
+  const exactWorldMatch = game.items.find(item =>
+    typeMatches(item) &&
+    wantedNames.includes(normalizeName(item.name))
+  ) ?? null;
+
+  if (exactWorldMatch) {
+    itemCache.set(cacheKey, exactWorldMatch);
+    return exactWorldMatch;
+  }
+
+  const indexes = await loadItemIndexes();
+
+  for (const { pack, index } of indexes) {
+    const entry = index.find(candidate =>
+      (!type || candidate.type === type) &&
+      wantedNames.includes(normalizeName(candidate.name))
+    );
+
+    if (!entry) continue;
+
+    const document = await pack.getDocument(entry._id);
+    itemCache.set(cacheKey, document ?? null);
+    return document ?? null;
+  }
+
+  if (!partial) {
+    itemCache.set(cacheKey, null);
+    return null;
+  }
+
   const worldMatches = game.items
     .filter(typeMatches)
-    .map(item => ({ item, score: getNameMatchScore(item.name, wantedNames, partial) }))
-    .filter(result => result.score >= 0)
+    .map(item => ({ item, score: getNameMatchScore(item.name, wantedNames, true) }))
+    .filter(result => result.score >= 0 && result.score < 1000)
     .sort((a, b) => b.score - a.score);
 
   if (worldMatches.length) {
@@ -1667,17 +1704,15 @@ async function findItemDocument(
     return match;
   }
 
-  const indexes = await loadItemIndexes();
   let bestMatch = null;
 
   for (const { pack, index } of indexes) {
     for (const entry of index) {
       if (type && entry.type !== type) continue;
-      const score = getNameMatchScore(entry.name, wantedNames, partial);
-      if (score < 0) continue;
+      const score = getNameMatchScore(entry.name, wantedNames, true);
+      if (score < 0 || score >= 1000) continue;
       if (!bestMatch || score > bestMatch.score) bestMatch = { pack, entry, score };
     }
-    if (bestMatch?.score === 1000) break;
   }
 
   if (bestMatch) {
@@ -1950,25 +1985,88 @@ async function resolvePhysicalCarriedItem(item, actor) {
   return null;
 }
 
+function itemHasSystemProperty(item, property) {
+  const properties = foundry.utils.getProperty(item, "system.properties");
+  const wanted = String(property ?? "").trim();
+  if (!wanted || !properties) return false;
+
+  if (typeof properties.has === "function") {
+    return properties.has(wanted);
+  }
+
+  if (Array.isArray(properties)) {
+    return properties.includes(wanted);
+  }
+
+  if (typeof properties === "object") {
+    return Boolean(properties[wanted]);
+  }
+
+  return false;
+}
+
+async function resolveNativeNpcGear(item) {
+  if (!itemHasSystemProperty(item, "gear")) return null;
+
+  const asGear = item?.system?.asGear;
+  if (typeof asGear !== "function") {
+    // Older dnd5e versions or third-party data may expose the flag without the helper.
+    return item;
+  }
+
+  try {
+    return await asGear.call(item.system) ?? item;
+  } catch (error) {
+    console.warn(
+      `EasyLoot | Native dnd5e NPC Gear resolution failed for "${item.name}". Falling back to legacy gear detection.`,
+      error
+    );
+    return null;
+  }
+}
+
 async function getNpcGear(actor) {
   const accepted = [];
   const identity = getLootIdentity(actor, getCreatureType(actor));
   if (identity.modifiers.has("incorporeal")) return accepted;
 
   for (const item of actor.items) {
-    if (!LOOTABLE_TYPES.has(item.type) || isExcludedItem(item) || isNaturalWeapon(item) || isSpellLikeAttackItem(item)) continue;
+    if (!LOOTABLE_TYPES.has(item.type) || isExcludedItem(item) || isNaturalWeapon(item)) continue;
 
     const quantity = getItemQuantity(item);
-    let sourceItem = item;
+    const nativeGear = itemHasSystemProperty(item, "gear");
+    let sourceItem = null;
     let source = "actor.items";
 
-    if (item.type === "weapon") {
-      sourceItem = await resolvePhysicalCarriedItem(item, actor);
-      if (!sourceItem) continue;
-      source = sourceItem === item ? "actor.items" : "canonical-weapon";
-    } else if (!isSpecialOrMagicalItem(item) && ["equipment", "tool", "consumable"].includes(item.type)) {
-      const canonical = await findCanonicalItemDocument(item.name, item.type);
-      if (canonical) { sourceItem = canonical; source = "canonical"; }
+    /*
+     * dnd5e 5.3+ marks physical NPC inventory with the `gear` property and
+     * exposes system.asGear() to retrieve the claimable form of that Item.
+     * Prefer that supported system API for 2024 NPCs instead of trying to
+     * reconstruct the item from its stat-block name.
+     */
+    if (nativeGear) {
+      sourceItem = await resolveNativeNpcGear(item);
+      if (sourceItem) source = "dnd5e-native-gear";
+    }
+
+    /*
+     * Preserve the previous resolver as a compatibility fallback for 2014,
+     * homebrew, imported, and third-party Actors that do not use native Gear.
+     */
+    if (!sourceItem) {
+      if (isSpellLikeAttackItem(item)) continue;
+
+      sourceItem = item;
+      source = "actor.items";
+
+      if (item.type === "weapon") {
+        sourceItem = await resolvePhysicalCarriedItem(item, actor);
+        if (!sourceItem) continue;
+        source = sourceItem === item ? "actor.items" : "canonical-weapon";
+      } else if (!isSpecialOrMagicalItem(item) && ["equipment", "tool", "consumable"].includes(item.type)) {
+        const canonical = await findCanonicalItemDocument(item.name, item.type);
+        if (canonical) { sourceItem = canonical; source = "canonical"; }
+      }
     }
 
     // Mindless creatures retain only unequivocal physical gear; personal loot is generated nowhere else.
@@ -3067,7 +3165,7 @@ async function resolvePileToken(result) {
   return result;
 }
 
-async function createEmptyPile(token, { placeBelow = false, lootIcon = getLootIcon() } = {}) {
+async function createEmptyPile(token, { placeBelow = false, lootIcon = getLootIcon(), deleteWhenEmpty = true } = {}) {
   const api =
     game.itempiles.API;
 
@@ -3150,7 +3248,7 @@ async function createEmptyPile(token, { placeBelow = false, lootIcon = getLootIc
       itemPileFlags: {
         enabled: true,
         type: "pile",
-        deleteWhenEmpty: true,
+        deleteWhenEmpty: Boolean(deleteWhenEmpty),
         displayOne: false,
         displayItemTypes: false,
         canStackItems: true,
@@ -4143,12 +4241,14 @@ async function generateLoot({
       const intelligentElemental = ["djinni", "efreeti", "dao", "marid"].some(family => lootIdentity.families.has(family));
       if (ABSOLUTE_NO_LOOT_TYPES.has(creatureType) && !(creatureType === "elemental" && intelligentElemental)) {
         skippedCount++;
+        ui.notifications.info(format("EASYLOOT.Notifications.CreatureTypeSkipped", { name: token.name }));
         if (shouldDeleteTokens) await token.document.delete();
         continue;
       }
 
       if (lootIdentity.modifiers.has("incorporeal")) {
         skippedCount++;
+        ui.notifications.info(format("EASYLOOT.Notifications.IncorporealSkipped", { name: token.name }));
         if (shouldDeleteTokens) await token.document.delete();
         continue;
       }
@@ -4223,19 +4323,22 @@ async function generateLoot({
       ];
 
 
-      /*
-       * Creatures with no equipment, currency, or additional loot do not create an empty pile.
-       */
-      if (
+      const generatedEmpty =
         entries.length === 0 &&
-        Object.values(coins).every(value => value === 0)
-      ) {
-        skippedCount++;
-        if (shouldDeleteTokens) await token.document.delete();
-        continue;
-      }
+        Object.values(coins).every(value => value === 0);
 
-      pile = await createEmptyPile(token, { placeBelow: !shouldDeleteTokens, lootIcon: runOptions.lootIcon });
+      /*
+       * Eligible creatures always leave a searchable pile, even when this
+       * particular roll produced no items or currency. Empty piles must not
+       * use Item Piles' deleteWhenEmpty behavior or they can disappear as
+       * soon as they are created. Explicit no-loot creature types are still
+       * skipped earlier in the workflow.
+       */
+      pile = await createEmptyPile(token, {
+        placeBelow: !shouldDeleteTokens,
+        lootIcon: runOptions.lootIcon,
+        deleteWhenEmpty: !generatedEmpty
+      });
       if (!pile) throw new Error("The Item Pile could not be created.");
       await cleanPileState(pile);
       await addItemsToPile(pile, entries);
@@ -4268,12 +4371,6 @@ async function generateLoot({
   if (successCount) {
     ui.notifications.info(
       format("EASYLOOT.Notifications.PilesCreated", { count: successCount })
-    );
-  }
-
-  if (skippedCount) {
-    ui.notifications.warn(
-      format("EASYLOOT.Notifications.NoLootGenerated", { count: skippedCount })
     );
   }
 
@@ -4608,7 +4705,7 @@ Hooks.once("ready", async () => {
       deleteTokens: options.deleteTokens ?? false
     }),
     ensureWorldMacros,
-    version: "1.0.2"
+    version: "1.0.3"
   });
 
   game.easyLoot = api;
