@@ -1,5 +1,5 @@
 /*
- * EasyLoot v1.0.3
+ * EasyLoot v1.0.4
  * Foundry Virtual Tabletop v13–v14 | D&D 5e 5.3+ | Item Piles 3.3+
  *
  * Generates thematic loot, preserves eligible carried equipment, creates an
@@ -1549,55 +1549,165 @@ function clearItemLookupCaches() {
   itemPackIndexesPromise = null;
 }
 
+function getWorldRulesYear() {
+  try {
+    const value = game.settings.get("dnd5e", "rulesVersion");
+    return value === "legacy" ? "2014" : "2024";
+  } catch (_error) {
+    return "2024";
+  }
+}
+
+function normalizeRulesYear(value) {
+  const normalized = String(value ?? "").trim();
+  if (normalized === "2014" || normalized === "2024") return normalized;
+  if (normalized === "legacy") return "2014";
+  if (normalized === "modern") return "2024";
+  return null;
+}
+
+function getPackSourceConfiguration() {
+  try {
+    return game.settings.get("dnd5e", "packSourceConfiguration") ?? {};
+  } catch (_error) {
+    return {};
+  }
+}
+
+function isPackSourceEnabled(pack) {
+  return getPackSourceConfiguration()[pack?.collection] !== false;
+}
+
+function getPackPackageId(pack) {
+  return String(
+    pack?.metadata?.packageName ??
+    pack?.metadata?.package ??
+    pack?.collection?.split(".")?.[0] ??
+    ""
+  ).trim().toLowerCase();
+}
+
+function isPlayersHandbook2024Pack(pack) {
+  const packageId = getPackPackageId(pack);
+  if (packageId === "dnd-players-handbook") return true;
+
+  const haystack = [
+    pack?.collection,
+    pack?.metadata?.name,
+    pack?.metadata?.label,
+    pack?.title
+  ].map(value => normalizeName(value)).join(" ");
+
+  return (
+    haystack.includes("players handbook") ||
+    haystack.includes("player s handbook") ||
+    haystack.includes("phb 2024") ||
+    haystack.includes("phb24")
+  );
+}
+
+function getPackDeclaredRules(pack) {
+  const sourceBook = String(
+    pack?.metadata?.flags?.dnd5e?.sourceBook ??
+    pack?.metadata?.flags?.dnd5e?.sourcebook ??
+    ""
+  ).toLowerCase();
+  const collection = String(pack?.collection ?? "").toLowerCase();
+
+  if (
+    sourceBook.includes("5.2") ||
+    sourceBook.includes("2024") ||
+    /^dnd5e\.(?:classes|origins|feats|spells|equipment|monsterfeatures)24$/.test(collection)
+  ) return "2024";
+
+  if (
+    sourceBook.includes("5.1") ||
+    sourceBook.includes("2014") ||
+    ["dnd5e.items", "dnd5e.tradegoods", "dnd5e.spells", "dnd5e.backgrounds", "dnd5e.classes", "dnd5e.subclasses", "dnd5e.classfeatures", "dnd5e.races", "dnd5e.monsterfeatures"].includes(collection)
+  ) return "2014";
+
+  if (isPlayersHandbook2024Pack(pack)) return "2024";
+  return null;
+}
+
+function getIndexedItemRules(entry, pack) {
+  return (
+    normalizeRulesYear(
+      foundry.utils.getProperty(entry, "system.source.rules")
+    ) ??
+    getPackDeclaredRules(pack)
+  );
+}
+
+function getSourcePriority(pack, entry = null, preferredRules = getWorldRulesYear()) {
+  const preferred = normalizeRulesYear(preferredRules) ?? getWorldRulesYear();
+  const rules = entry ? getIndexedItemRules(entry, pack) : getPackDeclaredRules(pack);
+  const packageId = getPackPackageId(pack);
+  const collection = String(pack?.collection ?? "").toLowerCase();
+  const sourceBook = String(pack?.metadata?.flags?.dnd5e?.sourceBook ?? "").toLowerCase();
+  const phb2024 = isPlayersHandbook2024Pack(pack) && rules !== "2014";
+  const srd2024 = packageId === "dnd5e" && (
+    sourceBook.includes("5.2") ||
+    /^dnd5e\.(?:classes|origins|feats|spells|equipment|monsterfeatures)24$/.test(collection)
+  );
+  const srd2014 = packageId === "dnd5e" && (
+    sourceBook.includes("5.1") ||
+    ["dnd5e.items", "dnd5e.tradegoods", "dnd5e.spells", "dnd5e.backgrounds", "dnd5e.classes", "dnd5e.subclasses", "dnd5e.classfeatures", "dnd5e.races", "dnd5e.monsterfeatures"].includes(collection)
+  );
+
+  if (preferred === "2024") {
+    if (phb2024) return 0;
+    if (srd2024) return 10;
+    if (rules === "2024") return 20;
+    if (!rules) return 30;
+    return 40;
+  }
+
+  if (srd2014) return 0;
+  if (rules === "2014") return 10;
+  if (!rules) return 30;
+  if (phb2024) return 50;
+  return 40;
+}
+
+function getLookupContextFingerprint(preferredRules = getWorldRulesYear()) {
+  const configuration = getPackSourceConfiguration();
+  const sourceState = Object.entries(configuration)
+    .filter(([, enabled]) => enabled === false)
+    .map(([collection]) => collection)
+    .sort()
+    .join(",");
+
+  return `${normalizeRulesYear(preferredRules) ?? getWorldRulesYear()}|${sourceState}`;
+}
+
 async function loadItemIndexes() {
   if (itemPackIndexes) return itemPackIndexes;
   if (itemPackIndexesPromise) return itemPackIndexesPromise;
 
   itemPackIndexesPromise = (async () => {
+    const packs = game.packs
+      .filter(pack => pack.documentName === "Item")
+      .sort((a, b) => String(a.collection).localeCompare(String(b.collection)));
 
-  const packs = game.packs
-    .filter(pack =>
-      pack.documentName === "Item"
-    )
-    .sort((a, b) => {
-      const priority = collection => {
-        const value =
-          collection.toLowerCase();
+    itemPackIndexes = [];
 
-        if (value.includes("dnd5e")) return 0;
-        if (value.includes("equipment")) return 1;
-        if (value.includes("item")) return 2;
-        if (value.includes("spell")) return 3;
+    for (const pack of packs) {
+      try {
+        const index = await pack.getIndex({
+          fields: [
+            "name",
+            "type",
+            "system.level",
+            "system.source"
+          ]
+        });
 
-        return 4;
-      };
-
-      return (
-        priority(a.collection) -
-        priority(b.collection)
-      );
-    });
-
-  itemPackIndexes = [];
-
-  for (const pack of packs) {
-    try {
-      const index = await pack.getIndex({
-        fields: [
-          "name",
-          "type",
-          "system.level",
-          "system.source"
-        ]
-      });
-
-      itemPackIndexes.push({
-        pack,
-        index
-      });
-    } catch {
+        itemPackIndexes.push({ pack, index });
+      } catch (error) {
+        console.debug(`EasyLoot | Could not index compendium "${pack.collection}".`, error);
+      }
     }
-  }
 
     return itemPackIndexes;
   })();
@@ -1631,40 +1741,33 @@ async function findItemDocument(
   names,
   {
     type = null,
-    partial = true
+    partial = true,
+    preferredRules = getWorldRulesYear()
   } = {}
 ) {
-  const candidates = Array.isArray(names)
-    ? names
-    : [names];
-
-  const wantedNames = candidates
-    .map(normalizeName)
-    .filter(Boolean);
+  const candidates = Array.isArray(names) ? names : [names];
+  const wantedNames = candidates.map(normalizeName).filter(Boolean);
+  const normalizedPreferredRules = normalizeRulesYear(preferredRules) ?? getWorldRulesYear();
 
   const cacheKey = JSON.stringify({
     names: wantedNames,
     type,
-    partial
+    partial,
+    context: getLookupContextFingerprint(normalizedPreferredRules)
   });
 
-  if (itemCache.has(cacheKey)) {
-    return itemCache.get(cacheKey);
-  }
+  if (itemCache.has(cacheKey)) return itemCache.get(cacheKey);
 
-  const typeMatches = item =>
-    !type || item.type === type;
+  const typeMatches = item => !type || item.type === type;
 
   /*
-   * Exact matches always beat partial matches, regardless of source.
-   * A custom world Item such as "Everburning Torch" must never shadow
-   * an exact compendium Item named "Torch". Exact world Items still
-   * intentionally have the highest priority so GMs can override a
-   * canonical item by giving their own Item the exact expected name.
+   * Exact World Items remain deliberate GM overrides. Compendium matches are
+   * then ranked by the active D&D rules edition and Compendium Browser source
+   * configuration: PHB 2024 > SRD 5.2 > other 2024 > neutral > 2014 in a
+   * modern world, with the legacy ordering reversed for a 2014 world.
    */
   const exactWorldMatch = game.items.find(item =>
-    typeMatches(item) &&
-    wantedNames.includes(normalizeName(item.name))
+    typeMatches(item) && wantedNames.includes(normalizeName(item.name))
   ) ?? null;
 
   if (exactWorldMatch) {
@@ -1672,16 +1775,29 @@ async function findItemDocument(
     return exactWorldMatch;
   }
 
-  const indexes = await loadItemIndexes();
+  const indexes = (await loadItemIndexes())
+    .filter(({ pack }) => isPackSourceEnabled(pack));
 
+  const exactCompendiumMatches = [];
   for (const { pack, index } of indexes) {
-    const entry = index.find(candidate =>
-      (!type || candidate.type === type) &&
-      wantedNames.includes(normalizeName(candidate.name))
-    );
+    for (const entry of index) {
+      if (type && entry.type !== type) continue;
+      if (!wantedNames.includes(normalizeName(entry.name))) continue;
+      exactCompendiumMatches.push({
+        pack,
+        entry,
+        priority: getSourcePriority(pack, entry, normalizedPreferredRules)
+      });
+    }
+  }
 
-    if (!entry) continue;
+  exactCompendiumMatches.sort((a, b) =>
+    a.priority - b.priority ||
+    String(a.pack.collection).localeCompare(String(b.pack.collection))
+  );
 
+  if (exactCompendiumMatches.length) {
+    const { pack, entry } = exactCompendiumMatches[0];
     const document = await pack.getDocument(entry._id);
     itemCache.set(cacheKey, document ?? null);
     return document ?? null;
@@ -1704,19 +1820,30 @@ async function findItemDocument(
     return match;
   }
 
-  let bestMatch = null;
-
+  const partialMatches = [];
   for (const { pack, index } of indexes) {
     for (const entry of index) {
       if (type && entry.type !== type) continue;
       const score = getNameMatchScore(entry.name, wantedNames, true);
       if (score < 0 || score >= 1000) continue;
-      if (!bestMatch || score > bestMatch.score) bestMatch = { pack, entry, score };
+      partialMatches.push({
+        pack,
+        entry,
+        score,
+        priority: getSourcePriority(pack, entry, normalizedPreferredRules)
+      });
     }
   }
 
-  if (bestMatch) {
-    const document = await bestMatch.pack.getDocument(bestMatch.entry._id);
+  partialMatches.sort((a, b) =>
+    b.score - a.score ||
+    a.priority - b.priority ||
+    String(a.pack.collection).localeCompare(String(b.pack.collection))
+  );
+
+  if (partialMatches.length) {
+    const { pack, entry } = partialMatches[0];
+    const document = await pack.getDocument(entry._id);
     itemCache.set(cacheKey, document ?? null);
     return document ?? null;
   }
@@ -1754,97 +1881,91 @@ function itemHasMagicalProperty(item) {
   return false;
 }
 
+function getItemRarities(item) {
+  const modern = foundry.utils.getProperty(item, "system.rarities");
+  let values = [];
+
+  if (modern instanceof Set) values = [...modern];
+  else if (Array.isArray(modern)) values = modern;
+  else if (modern && typeof modern === "object") {
+    values = Object.entries(modern)
+      .filter(([, enabled]) => Boolean(enabled))
+      .map(([rarity]) => rarity);
+  } else if (typeof modern === "string") values = [modern];
+
+  if (!values.length) {
+    const legacy = foundry.utils.getProperty(item, "system.rarity");
+    if (legacy) values = [legacy];
+  }
+
+  return values.map(normalizeName).filter(Boolean);
+}
+
 function isSpecialOrMagicalItem(item) {
-  const name =
-    normalizeName(item?.name);
+  const name = normalizeName(item?.name);
+  const rarities = getItemRarities(item);
 
-  const rarity =
-    normalizeName(
-      foundry.utils.getProperty(
-        item,
-        "system.rarity"
-      )
-    );
-
-  const magicalBonus =
-    Number(
-      foundry.utils.getProperty(
-        item,
-        "system.magicalBonus"
-      ) ?? 0
-    );
+  const magicalBonus = Number(
+    foundry.utils.getProperty(item, "system.magicalBonus") ?? 0
+  );
 
   return (
     itemHasMagicalProperty(item) ||
     magicalBonus > 0 ||
-    (
-      rarity &&
-      !["none", "mundane"].includes(rarity)
-    ) ||
+    rarities.some(rarity => !["none", "mundane"].includes(rarity)) ||
     /\+\s*[1-9]\b/.test(name)
   );
 }
 
 async function findCanonicalItemDocument(
   name,
-  type
+  type,
+  { preferredRules = getWorldRulesYear() } = {}
 ) {
-  const normalized =
-    normalizeName(name);
+  const normalized = normalizeName(name);
+  const normalizedPreferredRules = normalizeRulesYear(preferredRules) ?? getWorldRulesYear();
+  const cacheKey = `${type}|${normalized}|${getLookupContextFingerprint(normalizedPreferredRules)}`;
 
-  const cacheKey =
-    `${type}|${normalized}`;
-
-  if (
-    canonicalItemCache.has(cacheKey)
-  ) {
-    return canonicalItemCache.get(
-      cacheKey
-    );
-  }
+  if (canonicalItemCache.has(cacheKey)) return canonicalItemCache.get(cacheKey);
 
   /*
-   * Search compendiums first to avoid copying a modified world item.
+   * Canonical equipment intentionally searches enabled compendiums before
+   * World Items. For carried NPC gear, preferredRules is taken from the
+   * original Actor item when available so a legacy NPC does not silently
+   * change editions just because the world itself uses 2024 rules.
    */
-  const indexes =
-    await loadItemIndexes();
+  const matches = [];
+  const indexes = (await loadItemIndexes())
+    .filter(({ pack }) => isPackSourceEnabled(pack));
 
   for (const { pack, index } of indexes) {
-    const entry =
-      index.find(result =>
-        result.type === type &&
-        normalizeName(result.name) ===
-          normalized
-      );
-
-    if (!entry) continue;
-
-    const document =
-      await pack.getDocument(entry._id);
-
-    canonicalItemCache.set(
-      cacheKey,
-      document
-    );
-
-    return document;
+    for (const entry of index) {
+      if (entry.type !== type || normalizeName(entry.name) !== normalized) continue;
+      matches.push({
+        pack,
+        entry,
+        priority: getSourcePriority(pack, entry, normalizedPreferredRules)
+      });
+    }
   }
 
-  /*
-   * Fallback: use a world Item with the exact name and type.
-   */
-  const worldItem =
-    game.items.find(item =>
-      item.type === type &&
-      normalizeName(item.name) ===
-        normalized
-    ) ?? null;
-
-  canonicalItemCache.set(
-    cacheKey,
-    worldItem
+  matches.sort((a, b) =>
+    a.priority - b.priority ||
+    String(a.pack.collection).localeCompare(String(b.pack.collection))
   );
 
+  if (matches.length) {
+    const { pack, entry } = matches[0];
+    const document = await pack.getDocument(entry._id);
+    canonicalItemCache.set(cacheKey, document ?? null);
+    return document ?? null;
+  }
+
+  const worldItem = game.items.find(item =>
+    item.type === type && normalizeName(item.name) === normalized
+  ) ?? null;
+
+  canonicalItemCache.set(cacheKey, worldItem);
   return worldItem;
 }
 
@@ -1969,16 +2090,24 @@ async function resolvePhysicalCarriedItem(item, actor) {
       (actorName.includes("solar") && itemName.includes("slaying longbow")) ||
       (actorName.includes("iron golem") && itemName.includes("sword"))) return null;
 
+  const preferredRules = normalizeRulesYear(
+    foundry.utils.getProperty(item, "system.source.rules")
+  ) ?? getWorldRulesYear();
+
   const baseItem = getBaseItemIdentifier(item);
   if (baseItem) {
-    const canonicalByName = await findCanonicalItemDocument(item.name, "weapon");
+    const canonicalByName = await findCanonicalItemDocument(item.name, "weapon", { preferredRules });
     if (canonicalByName) return canonicalByName;
   }
 
   const alias = Object.entries(PHYSICAL_WEAPON_ALIASES).find(([term]) => itemName.includes(term))?.[1];
-  if (alias) return await findCanonicalItemDocument(alias, alias === "Shield" ? "equipment" : "weapon") ?? item;
+  if (alias) return await findCanonicalItemDocument(
+    alias,
+    alias === "Shield" ? "equipment" : "weapon",
+    { preferredRules }
+  ) ?? item;
 
-  const canonical = await findCanonicalItemDocument(item.name, "weapon");
+  const canonical = await findCanonicalItemDocument(item.name, "weapon", { preferredRules });
   if (canonical) return canonical;
 
   // A weapon-shaped NPC action with no canonical equipment counterpart is a stat-block feature, not loot.
@@ -2064,7 +2193,10 @@ async function getNpcGear(actor) {
         if (!sourceItem) continue;
         source = sourceItem === item ? "actor.items" : "canonical-weapon";
       } else if (!isSpecialOrMagicalItem(item) && ["equipment", "tool", "consumable"].includes(item.type)) {
-        const canonical = await findCanonicalItemDocument(item.name, item.type);
+        const preferredRules = normalizeRulesYear(
+          foundry.utils.getProperty(item, "system.source.rules")
+        ) ?? getWorldRulesYear();
+        const canonical = await findCanonicalItemDocument(item.name, item.type, { preferredRules });
         if (canonical) { sourceItem = canonical; source = "canonical"; }
       }
     }
@@ -2072,7 +2204,13 @@ async function getNpcGear(actor) {
     // Mindless creatures retain only unequivocal physical gear; personal loot is generated nowhere else.
     if (identity.modifiers.has("mindless") && !["weapon", "equipment"].includes(sourceItem.type)) continue;
 
-    accepted.push({ item: cloneItemData(sourceItem, quantity), quantity, source });
+    accepted.push({
+      item: cloneItemData(sourceItem, quantity),
+      quantity,
+      source,
+      sourceItemId: item.id ?? item._id ?? null,
+      sourceContainerId: foundry.utils.getProperty(item, "system.container") ?? null
+    });
   }
   return accepted;
 }
@@ -2879,153 +3017,50 @@ function getActorSpells(actor, _cr) {
   });
 }
 
-function armScrollDialogAutoConfirm(spellName, timeoutMs = 10000) {
-  const normalizedSpell = normalizeName(spellName);
-  const startedAt = Date.now();
-
-  const interval = setInterval(() => {
-    if (Date.now() - startedAt > timeoutMs) {
-      clearInterval(interval);
-      return;
-    }
-
-    const applications = [
-      ...document.querySelectorAll(".application, .window-app, dialog")
-    ];
-
-    const application = applications.find(candidate =>
-      normalizeName(candidate.textContent).includes(normalizedSpell)
-    );
-    if (!application) return;
-
-    const selectors = [
-      'button[data-action="create"]',
-      'button[data-action="confirm"]',
-      'button[data-action="submit"]',
-      'button[type="submit"]',
-      'button.default'
-    ];
-
-    let button = selectors
-      .map(selector => application.querySelector(selector))
-      .find(Boolean);
-
-    if (!button) {
-      button = [...application.querySelectorAll("button")].find(candidate => {
-        const text = normalizeName(candidate.textContent);
-        return text === "create scroll" || text === "create" || text === "confirm";
-      });
-    }
-
-    if (!button || button.disabled) return;
-    clearInterval(interval);
-    button.click();
-  }, 100);
-
-  return () => clearInterval(interval);
-}
-
 async function convertSpellToScroll(spell) {
-  const ItemClass =
-    CONFIG.Item.documentClass;
+  const ItemClass = CONFIG.Item.documentClass;
+  const method = ItemClass?.createScrollFromSpell;
 
-  const method =
-    ItemClass?.createScrollFromSpell;
+  if (typeof method !== "function") return null;
 
-  if (
-    typeof method !== "function"
-  ) {
-
-    return null;
-  }
-
-  const spellData =
-    cloneItemData(spell);
-
-  /*
-   * The system accepts spell data to produce
-   * a ready-to-use spell scroll consumable.
-   */
-  try {
-    const cancelAutoConfirm =
-      armScrollDialogAutoConfirm(
-        spell.name
-      );
-
-    let result;
-
-    try {
-      result =
-        await method.call(
-          ItemClass,
-          spellData
-        );
-    } finally {
-      cancelAutoConfirm();
-    }
-
+  const normalizeScrollData = result => {
     if (!result) return null;
-
-    const data =
-      typeof result.toObject === "function"
-        ? result.toObject()
-        : foundry.utils.deepClone(result);
+    const data = typeof result.toObject === "function"
+      ? result.toObject()
+      : foundry.utils.deepClone(result);
 
     delete data._id;
     delete data.folder;
     delete data.sort;
     delete data.ownership;
-
-    foundry.utils.setProperty(
-      data,
-      "system.quantity",
-      1
-    );
-
+    foundry.utils.setProperty(data, "system.quantity", 1);
     return data;
+  };
+
+  /*
+   * dnd5e 5.3+ and 6.x support suppressing the scroll-creation dialog.
+   * Pass the real ItemDocument first so owned spells retain their Actor
+   * context (including modern spellcasting attack/DC data) during conversion.
+   */
+  try {
+    const result = await method.call(ItemClass, spell, {}, { dialog: false });
+    return normalizeScrollData(result);
   } catch (firstError) {
     /*
-     * Fallback for installations that expect the ItemDocument itself.
+     * Guarded fallback for third-party/older data that only accepts raw spell
+     * data. No DOM automation is used; the conversion remains non-interactive.
      */
     try {
-      const cancelAutoConfirm =
-        armScrollDialogAutoConfirm(
-          spell.name
-        );
-
-      let result;
-
-      try {
-        result =
-          await method.call(
-            ItemClass,
-            spell
-          );
-      } finally {
-        cancelAutoConfirm();
-      }
-
-      if (!result) return null;
-
-      const data =
-        typeof result.toObject === "function"
-          ? result.toObject()
-          : foundry.utils.deepClone(result);
-
-      delete data._id;
-      delete data.folder;
-      delete data.sort;
-      delete data.ownership;
-
-      foundry.utils.setProperty(
-        data,
-        "system.quantity",
-        1
-      );
-
-      return data;
+      const spellData = typeof spell?.toObject === "function"
+        ? spell.toObject()
+        : foundry.utils.deepClone(spell);
+      const result = await method.call(ItemClass, spellData, {}, { dialog: false });
+      return normalizeScrollData(result);
     } catch (secondError) {
-
+      console.warn(`EasyLoot | Could not create a spell scroll from "${spell?.name ?? "Unknown Spell"}".`, {
+        firstError,
+        secondError
+      });
       return null;
     }
   }
@@ -3040,24 +3075,61 @@ function getCasterMaximumSpellLevel(actor) {
 
 async function getRandomSystemSpell(maximumLevel) {
   if (maximumLevel < 1) return null;
+
+  const preferredRules = getWorldRulesYear();
+  const indexes = (await loadItemIndexes())
+    .filter(({ pack }) => isPackSourceEnabled(pack));
   const candidates = [];
-  for (const pack of game.packs.filter(pack => pack.documentName === "Item" && (pack.metadata?.packageName === "dnd5e" || pack.metadata?.packageType === "system"))) {
-    try {
-      const index = await pack.getIndex({fields:["type","system.level"]});
-      for (const entry of index) {
-        const level = Number(entry.system?.level ?? 0);
-        if (entry.type === "spell" && level >= 1 && level <= maximumLevel) candidates.push({pack, id: entry._id, level});
-      }
-    } catch (_error) {}
+
+  for (const { pack, index } of indexes) {
+    for (const entry of index) {
+      const level = Number(foundry.utils.getProperty(entry, "system.level") ?? 0);
+      if (entry.type !== "spell" || level < 1 || level > maximumLevel) continue;
+      candidates.push({
+        pack,
+        entry,
+        level,
+        priority: getSourcePriority(pack, entry, preferredRules)
+      });
+    }
   }
+
   if (!candidates.length) return null;
-  const weighted = [];
-  for (const candidate of candidates) {
-    const weight = Math.max(1, 10 - candidate.level);
-    for (let i = 0; i < weight; i++) weighted.push(candidate);
+
+  /*
+   * Use only the best available source tier. This prevents PHB/SRD duplicate
+   * spells from appearing twice in the random pool and gives the full PHB
+   * spell list priority when that source is installed and enabled.
+   */
+  const bestPriority = Math.min(...candidates.map(candidate => candidate.priority));
+  const bestTier = candidates.filter(candidate => candidate.priority === bestPriority);
+
+  const deduplicated = new Map();
+  for (const candidate of bestTier) {
+    const key = `${normalizeName(candidate.entry.name)}|${candidate.level}`;
+    if (!deduplicated.has(key)) deduplicated.set(key, candidate);
   }
-  const selected = weighted[randomInt(0, weighted.length - 1)];
-  return selected?.pack?.getDocument(selected.id) ?? null;
+
+  const pool = [...deduplicated.values()];
+  if (!pool.length) return null;
+
+  const weighted = pool.map(candidate => ({
+    candidate,
+    weight: Math.max(1, 10 - candidate.level)
+  }));
+  const totalWeight = weighted.reduce((sum, result) => sum + result.weight, 0);
+  let roll = Math.random() * totalWeight;
+  let selected = weighted.at(-1)?.candidate ?? null;
+
+  for (const result of weighted) {
+    roll -= result.weight;
+    if (roll <= 0) {
+      selected = result.candidate;
+      break;
+    }
+  }
+
+  return selected ? selected.pack.getDocument(selected.entry._id) : null;
 }
 
 async function generateSpellScroll(
@@ -3419,27 +3491,54 @@ async function cleanPileState(pile) {
   }
 }
 
+function prepareItemPilePayload(entries) {
+  const prepared = entries.map(entry => ({
+    entry,
+    item: foundry.utils.deepClone(entry.item),
+    temporaryId: foundry.utils.randomID()
+  }));
+
+  /*
+   * Item Piles remaps valid incoming IDs to final embedded Item IDs and knows
+   * how to transform dnd5e container references. EasyLoot therefore gives the
+   * whole batch unique temporary IDs and reconstructs any Actor inventory
+   * hierarchy before handing it off. This avoids orphaned system.container
+   * references when source Item IDs were stripped during cloning.
+   */
+  const sourceToTemporary = new Map();
+  for (const record of prepared) {
+    const sourceId = String(record.entry.sourceItemId ?? "").trim();
+    if (sourceId && !sourceToTemporary.has(sourceId)) {
+      sourceToTemporary.set(sourceId, record.temporaryId);
+    }
+    record.item._id = record.temporaryId;
+  }
+
+  for (const record of prepared) {
+    const originalContainer = String(record.entry.sourceContainerId ?? "").trim();
+    const mappedContainer = originalContainer
+      ? sourceToTemporary.get(originalContainer) ?? ""
+      : "";
+
+    if (foundry.utils.hasProperty(record.item, "system.container") || originalContainer) {
+      foundry.utils.setProperty(record.item, "system.container", mappedContainer);
+    }
+  }
+
+  return prepared.map(({ entry, item }) => ({
+    item,
+    quantity: Math.max(1, Number(entry.quantity) || 1)
+  }));
+}
+
 async function addItemsToPile(
   pile,
   entries
 ) {
-  if (!entries.length) {
-    return [];
-  }
+  if (!entries.length) return [];
 
-  const payload = entries.map(entry => ({
-    item: entry.item,
-    quantity:
-      Math.max(
-        1,
-        Number(entry.quantity) || 1
-      )
-  }));
-
-  return game.itempiles.API.addItems(
-    pile,
-    payload
-  );
+  const payload = prepareItemPilePayload(entries);
+  return game.itempiles.API.addItems(pile, payload);
 }
 
 async function addCoinsToPile(
@@ -4705,7 +4804,7 @@ Hooks.once("ready", async () => {
       deleteTokens: options.deleteTokens ?? false
     }),
     ensureWorldMacros,
-    version: "1.0.3"
+    version: "1.0.4"
   });
 
   game.easyLoot = api;

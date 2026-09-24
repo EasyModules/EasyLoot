@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.4 — D&D 5e 6.0 Compatibility & Optional Hub Integration
+
+- Removed EasyModules Hub from the required dependencies; EasyLoot now installs, enables, configures, and runs independently.
+- Retained EasyModules Hub as an optional recommended integration for centralized launch and configuration controls.
+- Kept Item Piles and Item Piles: D&D 5e as required runtime dependencies.
+- Updated manifest, documentation, and public API version metadata for the stable release.
+- Added D&D 5e 6.0.3 compatibility and updated verified Foundry VTT support to v14.367.
+- Rebuilt compendium resolution around the active D&D rules edition and `packSourceConfiguration`, so disabled Compendium Browser sources are no longer silently searched.
+- In modern worlds, exact official lookups now prefer Player's Handbook 2024 sources, then SRD 5.2/2024, other 2024 sources, neutral sources, and only then 2014 fallbacks. Legacy worlds reverse the edition preference.
+- Recognizes both the official `dnd-players-handbook` module and PHB 2024-style World compendiums when applying source priority.
+- Carried NPC gear preserves the rules edition of the original Actor item when resolving a canonical equipment counterpart, avoiding accidental 2014/2024 conversion in mixed-edition worlds.
+- Random spell scrolls now use the best enabled spell-source tier instead of mixing 2014 and 2024 packs, include PHB 2024 when available, and deduplicate spells by normalized name and level.
+- Replaced spell-scroll dialog DOM auto-clicking with the supported `createScrollFromSpell(spell, {}, { dialog: false })` path, preserving owned-spell Actor context when available.
+- Added modern `system.rarities` support while retaining the legacy `system.rarity` fallback.
+- Preserved dnd5e container hierarchies when carried containers and their contents are transferred to Item Piles by rebuilding temporary parent/child IDs before the Item Piles remap.
+- Lookup caches now include rules/source context so changing rules edition or disabled compendium sources cannot reuse a stale result.
+
 ## 1.0.3 — 2024 NPC Gear & Loot Reliability
 
 - Added native D&D 5e 5.3+ NPC Gear handling for 2024 monsters by honoring the `gear` property and using the system-provided `system.asGear()` conversion when available.

@@ -23,15 +23,16 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 - Managed macros for normal generation and contextual loot-pool testing.
 - Native Item Piles interaction, including its supported item and currency collection workflow.
 - Namespaced pile metadata for safe integrations with other EasyModules.
-- Centralized configuration and launch controls through the EasyModules Hub.
+- Optional centralized configuration and launch controls through the EasyModules Hub.
 
 ## Requirements
 
-- Foundry Virtual Tabletop v13 through v14 (verified on v14.364)
-- D&D 5e System 5.3 or newer
-- EasyModules Hub 1.0.6 or newer (required)
+- Foundry Virtual Tabletop v13 through v14 (verified on v14.367)
+- D&D 5e System 5.3 or newer (verified on 6.0.3)
 - Item Piles 3.3 or newer
 - Item Piles: D&D 5e
+
+EasyModules Hub 1.0.8 or newer is optional. When present, it provides centralized launch and configuration controls, but EasyLoot does not require it to install or run.
 
 ## Installation
 
@@ -41,9 +42,8 @@ Install EasyLoot through Foundry VTT using this manifest URL:
 https://github.com/EasyModules/EasyLoot/releases/latest/download/module.json
 ```
 
-Enable **EasyLoot** in a D&D 5e world. Foundry will prompt you to install or enable its required dependencies when available:
+Enable **EasyLoot** in a D&D 5e world. Foundry will prompt you to install or enable its required runtime dependencies when available:
 
-- **EasyModules Hub**
 - **Item Piles**
 - **Item Piles: D&D 5e**
 
@@ -56,13 +56,13 @@ When the module is enabled, EasyLoot creates or updates two world macros:
 
 To generate loot manually:
 
-1. Open EasyLoot settings from the **EasyModules Hub** or from **Game Settings → Configure Settings → EasyLoot Configuration**, and adjust the configuration as needed.
+1. Open EasyLoot settings from **Game Settings → Configure Settings → EasyLoot Configuration**, or from the optional **EasyModules Hub**, and adjust the configuration as needed.
 2. Select one or more creature tokens.
-3. Run the **EasyLoot** macro or use **Generate Loot** from the Hub.
+3. Run the **EasyLoot** macro, or use **Generate Loot** from the optional Hub integration.
 4. EasyLoot creates an Item Pile containing the curated loot.
 5. If **Delete the original token after loot is generated** is enabled, the source token is removed only after pile creation and population complete successfully.
 
-Creatures that generate no items and no currency do not create empty piles. Source-token handling still follows the configured deletion option.
+Eligible creatures that generate no items and no currency still create an empty searchable pile. Source-token handling follows the configured deletion option.
 
 ## Automatic Loot
 
@@ -116,15 +116,18 @@ The legacy `game.autoLoot` alias remains available for backward compatibility.
 
 ## Compatibility
 
-EasyLoot supports Foundry VTT v13 through v14 and is verified against v14.364. D&D 5e 5.3+ NPC Gear is resolved through the system-supported Gear API when available, with guarded fallbacks for older or third-party Actors. The v13 compatibility path uses the same guarded public APIs and fallbacks.
+EasyLoot supports Foundry VTT v13 through v14 and is verified against v14.367 and D&D 5e 6.0.3 while retaining guarded compatibility paths for D&D 5e 5.3+. Native NPC Gear is resolved through the system-supported Gear API when available, with fallbacks for legacy, imported, homebrew, and third-party Actors.
 
 EasyLoot isolates its external integrations behind compatibility boundaries:
 
 - Foundry dialogs prefer `DialogV2` and retain a legacy `Dialog` fallback.
 - Item Piles APIs are validated before source tokens are modified.
 - EasyLoot-created piles carry `flags.easy-loot.itemPileRole = "loot"` on both their Actor and scene Token so companion modules can identify their origin without patching Item Piles internals.
-- D&D 5e spell-scroll conversion is detected at runtime.
-- Compendium indexes are cached per cycle and invalidated when relevant Items or compendiums change.
+- D&D 5e spell-scroll conversion is detected at runtime and uses the non-interactive system API when available.
+- Compendium selection respects D&D rules edition and `packSourceConfiguration`; modern worlds prefer PHB 2024, then SRD 5.2/2024, before legacy fallbacks.
+- Random spell generation uses the highest-priority enabled source tier instead of mixing duplicate 2014/2024 spell pools.
+- Carried container hierarchies are preserved when items are handed to Item Piles.
+- Compendium indexes are cached per cycle and lookup keys include rules/source context so source-setting changes cannot return stale matches.
 - Exact item-name matches are preferred, with conservative word-boundary fallback matching.
 
 Major Foundry, D&D 5e, or Item Piles releases should be regression-tested before verified compatibility versions are increased. See [COMPATIBILITY.md](COMPATIBILITY.md) for the detailed assessment.

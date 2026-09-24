@@ -1,96 +1,93 @@
-# EasyLoot 1.0.3 Compatibility Assessment
+# EasyLoot 1.0.4 Compatibility Assessment
 
-## Scope
+## Verified target
 
-This document evaluates resilience against minor updates, major Foundry releases, D&D 5e system changes, Item Piles changes, and compendium changes. It is a static assessment; every new major dependency version still requires an in-world regression test.
+- Foundry Virtual Tabletop: **14.367**
+- D&D 5e: **6.0.3**
+- D&D 5e minimum retained: **5.3.0**
+- Item Piles: **3.3.x** (audited against 3.3.4)
+- Item Piles: D&D 5e companion required
+- EasyModules Hub: optional integration; not required for installation or runtime
 
-## Current integration boundaries
+This is a static compatibility assessment. In-world smoke testing remains required after major dependency changes.
 
-### Foundry VTT
+## D&D 5e 6.0 compatibility
 
-**Lower risk**
+### Compendium and rules-edition resolution
 
-- Uses public Hooks, settings, document creation/update/deletion methods, `fromUuid`, `game.packs`, `game.items`, and the public application namespace.
-- Does not patch prototypes, use private underscore methods, or depend on libWrapper.
-- Uses feature detection for `DialogV2` and retains the legacy `Dialog` fallback.
+EasyLoot no longer relies on raw pack order. It reads the active D&D rules edition and respects `dnd5e.packSourceConfiguration`, matching the system Compendium Browser rule that a source explicitly disabled there should not participate in lookup.
 
-**Remaining risk**
+For a modern/2024 world, enabled compendium matches are prioritized as follows:
 
-- A future major Foundry release may remove the legacy `Dialog` class or change application render hooks. The DialogV2 path is isolated in `openConfiguration()`, so this should require a local adapter change rather than a loot-engine rewrite.
-- Token and Actor document shapes may evolve. Access is mostly optional-chained, but pile placement and appearance should be retested on each Foundry major version.
+1. Player's Handbook 2024 (official module or recognized PHB 2024 World compendium)
+2. SRD 5.2 / 2024
+3. Other 2024 sources
+4. Sources with no identifiable edition
+5. 2014 sources as fallback
 
-### D&D 5e system
+A World Item with an exact name remains an intentional GM override for normal generated-loot lookups. Legacy/2014 worlds reverse the edition preference. Canonical carried-equipment resolution instead prefers compendiums and uses the original NPC item's `system.source.rules` when available, which keeps mixed-edition NPCs from being silently converted to the world's default edition.
 
-**Lower risk**
+Lookup caches include the effective rules/source context, so changing rules edition or disabled source configuration does not reuse a stale cached item.
 
-- Item and actor properties are read through guarded paths and normalization helpers.
-- D&D 5e 5.3+ NPC equipment marked with the native `gear` property is resolved through `system.asGear()` when available, matching the system's supported 2024 NPC Gear workflow.
-- The previous carried-item resolver remains available as a fallback for 2014, homebrew, imported, and third-party Actors that do not expose native Gear.
-- Natural-weapon detection checks multiple known schema locations.
-- Spell-scroll generation checks whether `CONFIG.Item.documentClass.createScrollFromSpell` exists before calling it.
+### Spell scrolls
 
-**Remaining risk — highest system risk**
+Spell scroll creation uses the supported D&D 5e API:
 
-- `createScrollFromSpell` is owned by the D&D 5e system, not Foundry core. Its signature or dialog behavior may change. EasyLoot now isolates this in `convertSpellToScroll()` and has two input-shape fallbacks, but a major D&D 5e change can still disable automatic scroll creation until the adapter is updated.
-- English names are still used as lookup aliases for standard equipment and potions. Localized aliases cover existing cases, but a newly localized or renamed compendium may require alias additions.
-- Large schema changes to `system.quantity`, `system.price`, `system.level`, `system.rarity`, weapon subtype, or creature details would require updates to the relevant accessor helpers.
+```js
+CONFIG.Item.documentClass.createScrollFromSpell(spell, {}, { dialog: false })
+```
 
-### Item Piles and Item Piles: D&D 5e
+The real ItemDocument is passed first so an owned modern spell can retain Actor spellcasting context. A guarded raw-data fallback remains for unusual third-party data. The previous DOM dialog auto-click path has been removed.
 
-**Lower risk**
+Random scroll generation searches enabled Item compendiums, chooses only the best source tier for the current rules edition, and deduplicates spell names/levels. This prevents the SRD 5.1 and SRD 5.2 copies of the same spell from receiving duplicate probability and allows the PHB 2024 spell list to take priority when available.
 
-- Required APIs are checked before any source token is deleted.
-- EasyLoot-created piles are identified through the namespaced `flags.easy-loot.itemPileRole = "loot"` metadata written to both Actor and Token; integrations can read this flag without taking ownership of the Item Piles workflow.
-- For eligible creatures that create a pile, source-token deletion occurs only after pile creation, cleanup, item transfer, currency transfer, and final appearance enforcement succeed. Intentionally skipped no-loot creature types continue to follow the configured source-token deletion rule.
-- Incomplete piles and source tokens are preserved on error for inspection.
+### Physical items and rarity
 
-**Remaining risk**
+- D&D 5e 5.3+ native NPC Gear continues to use `system.asGear()` when available.
+- `system.quantity`, physical item types, and natural-weapon filtering remain compatible.
+- Magical-item detection supports D&D 5e 6.0 `system.rarities` and retains the older `system.rarity` fallback.
 
-- A major Item Piles release may rename `createItemPile`, `addItems`, or `addCurrencies`, or alter accepted payloads. These calls are concentrated in the pile integration functions and can be adapted locally.
-- Changes in how Item Piles synchronizes Actor and Token artwork may require updates to `enforcePileAppearance()`.
+## Containers and Item Piles
 
-### Compendiums
+D&D 5e 6.0 physical items use `system.container` as an ID reference. EasyLoot now retains the source Actor item's parent relationship as entry metadata, assigns unique temporary IDs to the whole outgoing batch, rewrites child `system.container` references to those temporary parent IDs, and then lets Item Piles perform its own final ID remap.
 
-**Current safeguards**
+This matches Item Piles 3.3.4's container-aware `ensureValidIds` workflow instead of bypassing or replacing it. If a source parent is not part of the loot batch, the child is deliberately promoted to top level rather than retaining a broken container reference.
 
-- Only one index build can run at a time. Concurrent callers share the same promise.
-- Failed lookups are cached.
-- Caches are invalidated when world Items or compendiums are created/deleted and when world Items change.
-- Exact matches are always resolved before partial matches. Exact World Items have first priority, followed by exact compendium matches; only then are safe partial matches considered.
-- This prevents custom items such as `Everburning Torch` from shadowing the standard `Torch` while still allowing a GM to intentionally override a standard item with a World Item of the exact expected name.
-- Canonical carried-equipment fallback intentionally prefers compendiums to avoid copying modified world Items.
+EasyLoot continues to validate that both Item Piles modules are active and that `createItemPile`, `addItems`, and `addCurrencies` exist before source tokens can be deleted.
 
-**Remaining risk**
+## Foundry integration
 
-- Two compendiums can contain identically named Items with different rules versions. Pack ordering gives system and equipment packs priority, but no universal metadata standard identifies the objectively correct rules edition in every third-party pack.
-- Compendium content updated externally while the world remains open may not emit a usable hook in every module. Reloading the world always rebuilds caches.
-- Renamed official items may require alias maintenance.
+Lower-risk public boundaries remain unchanged:
+
+- Hooks and game settings
+- Actor/Token/Item document operations
+- `DialogV2` with guarded legacy Dialog fallback
+- `game.packs`, `game.items`, and `fromUuid`
+- no prototype patching or libWrapper dependency
+
+## Required smoke tests before stable release
+
+1. Modern world + PHB 2024 enabled: generate Torch, Rations, and Potion of Healing and confirm the selected source is 2024/PHB where available.
+2. Disable the PHB source in D&D Compendium Browser settings and confirm lookup falls back to SRD 5.2 rather than still using PHB.
+3. Legacy world: confirm standard generated gear resolves to 2014/SRD 5.1.
+4. Mixed-edition NPC: confirm a carried 2014 item is not silently converted to 2024 and vice versa when a canonical counterpart is resolved.
+5. Known spell scroll from an NPC spell: confirm no creation dialog appears and the scroll is valid.
+6. Random spell scroll: confirm PHB 2024 is used as the primary pool when enabled and duplicate SRD copies do not bias the pool.
+7. NPC carrying a Backpack/Chest with two contained items: confirm the pile preserves the parent/child hierarchy.
+8. NPC carrying a child whose source container is excluded from loot: confirm the child becomes top-level rather than referencing a missing Item.
+9. Generate and take currencies through Item Piles.
+10. Test manual generation, Immediately on Death, and When Combat Ends with token deletion enabled and disabled.
+11. Confirm player-owned and linked-Actor safeguards remain unchanged.
+12. Disable each Item Piles dependency and confirm generation stops before modifying the source token.
 
 ## Update-risk matrix
 
 | Update type | Expected risk | Likely maintenance |
 |---|---|---|
-| Foundry v13/v14 build update | Low | Smoke test dialogs, token deletion, pile placement |
-| D&D 5e 5.3.x update | Low to medium | Test item schemas and scroll conversion |
-| Item Piles 3.3.x update | Low to medium | Test create/add item/add currency workflow |
-| Compendium content update | Low | Test aliases and exact item selection |
-| Foundry major version | Medium | Review DialogV2 hooks and Token/Actor APIs |
-| D&D 5e major version | Medium to high | Review schemas and scroll conversion adapter |
-| Item Piles major version | Medium to high | Review API names and payload contracts |
-
-## Required regression checks before increasing verified versions
-
-1. Generate loot from a mundane humanoid with two identical carried items.
-2. Generate loot from an eligible creature that produces no entries and no currency with token deletion both disabled and enabled; confirm an empty searchable pile is created, remains present, and source-token handling follows the configured deletion option.
-3. Run normal generation and Test Possible Loot concurrently on different tokens.
-4. Generate potions, supplies, valuables, narrative items, and a spell scroll.
-5. Test with deletion enabled and disabled.
-6. Confirm pile image on Actor, prototype token, and scene token.
-7. Disable each dependency in turn and confirm no token is modified.
-8. Test exact and fallback item matching with multiple Item compendiums enabled, including a World Item named `Everburning Torch` while resolving the standard `Torch`.
-9. Open, save, cancel, and close configuration through DialogV2.
-10. Confirm both managed macros are created or updated without duplicates.
-11. Test **Immediately on Death** with an eligible unlinked NPC and confirm only one GM generates the pile.
-12. Test **When Combat Ends** with an eligible 0 HP unlinked NPC and confirm living, linked, and player-owned actors are skipped appropriately.
-13. Test at least two 2024 NPCs with native `gear` items and confirm their carried weapons/equipment are converted through the D&D 5e Gear workflow.
-14. Test a Beast such as Bear and an ordinary Elemental and confirm no pile is created and the explicit skip notification is shown.
+| Foundry v14 build update | Low | Smoke test dialogs and pile placement |
+| D&D 5e 6.0.x update | Low to medium | Test compendium metadata, Gear, scroll API |
+| Item Piles 3.3.x update | Low to medium | Test item/container/currency transfer |
+| Compendium content update | Low | Test aliases and source metadata |
+| Foundry major version | Medium | Review application/document APIs |
+| D&D 5e major version | Medium to high | Review source settings, item schemas, scroll conversion |
+| Item Piles major version | Medium to high | Review public API and container payload behavior |
