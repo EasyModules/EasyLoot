@@ -8,6 +8,12 @@ EasyLoot preserves eligible equipment carried by the creature while filtering at
 
 ## Features
 
+Development loot policy now connects additional recognition to generation. Classes/roles expand existing profiles; treasure tags, ranks and habitat/affinities guide eligible choices; generated documents may carry inferred language context. Legendary/Lair bosses receive bounded currency/quality bonuses and an enabled-category minimum. Inspect `game.easyLoot.getLootPolicy(actor)` for decisions and `game.easyLoot.getLootIdentity(actor).recognition` for source evidence/conflicts. See [stage 3 behavior and validation](docs/LOOT_CONTEXTO_ETAPA_3.md).
+
+Development identity diagnostics include five structured Actor signal groups under `game.easyLoot.getLootIdentity(actor).signals`: treasure, legendary/lair, class/spellcasting, communication and habitat. See [original signal reader](docs/CINCO_SINAIS_ACTOR.md) and the stage 3 policy above for current generation behavior.
+
+Development on `feature/easyloot-2.0` now loads through `scripts/main.mjs`, with pure foundations in `scripts/core/`, creature identity in `scripts/identity/` and item/gear/Item Piles adapters in `scripts/integrations/`. Category generators now live in `scripts/generators/`; planning, materialization and coordination live in `scripts/services/`. The published release remains 1.0.4. UI lives in `scripts/ui/`, automation in `scripts/automation/`, and hook/API registration in `scripts/bootstrap.mjs`; `runtime.mjs` composes dependencies. See [stage 6 validation](docs/ETAPA_6_INTERFACE_AUTOMACAO.md). See [test instructions](tests/README.md) and the [stage 4 validation notes](docs/ETAPA_4_INTEGRACOES.md).
+
 - Contextual loot based on creature identity, type, family, role, and Challenge Rating.
 - Modern tabbed configuration interface with the same visual language as the current EasyModules suite.
 - Configurable currency, valuables, supplies, tools, miscellaneous items, narrative hooks, potions, and spell scrolls.

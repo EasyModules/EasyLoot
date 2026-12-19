@@ -1,4 +1,5 @@
 {
+  "EASYLOOT.Items.LanguageContext": "Possible language context: {languages}. This is an inference from the creature's known languages.",
   "EASYLOOT.Config.WindowTitle": "EasyLoot Configuration",
   "EASYLOOT.Config.Currency.Title": "Currency",
   "EASYLOOT.Config.Currency.Hint": "Choose which coin types may appear. Currency drops are chance-based and favor the selected primary currency.",

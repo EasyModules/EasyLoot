@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.0.0 (2026-12-18)
+
+- Updated manifest verified compatibility to Foundry VTT `14.371` and D&D5e `6.1.1`, validated with 74/74 automated tests and live Foundry `14.371` / `dnd5e 6.1.1` testing alongside Item Piles, DAS, EasyFix, EasyMagicItems, EasyTrials, and EasyWounds.
+
+- Connected additional recognition to one per-creature loot policy: class/role profiles, treasure-category preferences, thematic/rank choices, inferred document language context and explicit unresolved decisions. Added Legendary/Lair currency and quality bonuses with a bounded minimum/fallback respecting enabled categories and item selections. Preserved source gear/protections; fixed hooks-only narrative leakage in the policy path and capped scroll levels by CR. 74 Node tests and 49 targeted real Foundry checks pass; manifest compatibility unchanged. See docs/LOOT_CONTEXTO_ETAPA_3.md.
+
+- Connected the five structured Actor signal groups to additional recognition, with canonical class/habitat mappings, contextual modifiers, provenance and explicit unresolved conflicts. Legacy loot classification/chances remain unchanged. 63 Node tests and 16/16 real Foundry API checks pass on Foundry 14.368/dnd5e 6.0.5; this does not expand manifest compatibility.
+
+- Added diagnostic-only vocabulary recognition with ranks, affinities and per-field evidence, preserving legacy drop classification and RNG. Structured-signal classification and loot policy remain separate later stages.
+
+- Added five structured Actor signal groups (treasure, legendary/lair, class/spellcasting, communication and habitat) to generation identity and the public diagnostic API. Existing loot probabilities/rules remain unchanged; 52 automated tests pass, in-world validation pending.
+
+- Separated configuration UI, automation state/hooks, settings/macros/token adapters and bootstrap from runtime composition; kept APIs, rules and saved defaults. Fixed premature canvas access during ES loading and DialogV2 cancellation being interpreted as configuration to save. 48 automated tests and targeted in-world checks pass.
+
+- Separated category generators with injected RNG/adapters, loot planning and pile materialization; differential and service contract tests pass. Stage 5 in-world verification remains pending.
+
+- Extracted item lookup/cache, carried gear and Item Piles adapters; retained source priorities, document copies and container remapping, with automated and targeted in-world verification.
+
+- Isolated creature identity rules, the pure classifier and the dnd5e data adapter; retained existing terms, weights and exceptions with differential tests against 1.0.4.
+
+- Switched to a single ES module entrypoint and extracted configuration, normalization, wealth, RNG and execution-context foundations without changing loot rules or saved-setting defaults.
+- Added characterization against the 1.0.4 release and real ES module loading tests with synthetic Foundry/Item Piles doubles. In-world verification remains pending.
+
 ## 1.0.4 — D&D 5e 6.0 Compatibility & Optional Hub Integration
 
 - Removed EasyModules Hub from the required dependencies; EasyLoot now installs, enables, configures, and runs independently.

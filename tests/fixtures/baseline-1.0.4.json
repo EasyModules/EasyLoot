@@ -1,0 +1,4838 @@
+{
+  "baseline": "612c71c9fdef0edcab20ba0cb7796845bcbce8c2",
+  "sourceSha256": "bf6c952a9cc5813496a239dc8b1791ec9591348090bc797a5b50dc16c8d4ebe9",
+  "identities": [
+    {
+      "name": "Goblin Smith",
+      "identity": {
+        "name": "goblin smith",
+        "subtype": "",
+        "identityText": "goblin smith",
+        "creatureType": "humanoid",
+        "profiles": [
+          "tribal",
+          "artisan"
+        ],
+        "profileWeights": {
+          "tribal": 1,
+          "artisan": 0.6
+        },
+        "modifiers": [],
+        "families": [
+          "goblin"
+        ]
+      }
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "identity": {
+        "name": "hobgoblin captain",
+        "subtype": "",
+        "identityText": "hobgoblin captain",
+        "creatureType": "humanoid",
+        "profiles": [
+          "tribal",
+          "military"
+        ],
+        "profileWeights": {
+          "tribal": 1,
+          "military": 1
+        },
+        "modifiers": [],
+        "families": [
+          "hobgoblin"
+        ]
+      }
+    },
+    {
+      "name": "Vampire Spawn",
+      "identity": {
+        "name": "vampire spawn",
+        "subtype": "",
+        "identityText": "vampire spawn",
+        "creatureType": "undead",
+        "profiles": [],
+        "profileWeights": {},
+        "modifiers": [
+          "magical"
+        ],
+        "families": [
+          "vampire-spawn",
+          "vampire"
+        ]
+      }
+    },
+    {
+      "name": "Mummy Lord",
+      "identity": {
+        "name": "mummy lord",
+        "subtype": "",
+        "identityText": "mummy lord",
+        "creatureType": "undead",
+        "profiles": [
+          "religious",
+          "noble",
+          "arcane"
+        ],
+        "profileWeights": {
+          "religious": 1,
+          "noble": 1,
+          "arcane": 1
+        },
+        "modifiers": [
+          "funerary",
+          "hoarder",
+          "magical"
+        ],
+        "families": [
+          "mummy-lord",
+          "mummy"
+        ]
+      }
+    },
+    {
+      "name": "Dao Merchant",
+      "identity": {
+        "name": "dao merchant",
+        "subtype": "",
+        "identityText": "dao merchant",
+        "creatureType": "elemental",
+        "profiles": [
+          "noble",
+          "merchant"
+        ],
+        "profileWeights": {
+          "noble": 1,
+          "merchant": 1
+        },
+        "modifiers": [
+          "magical",
+          "planar",
+          "hoarder"
+        ],
+        "families": [
+          "dao"
+        ]
+      }
+    },
+    {
+      "name": "Synthetic Wolf",
+      "identity": {
+        "name": "synthetic wolf",
+        "subtype": "",
+        "identityText": "synthetic wolf",
+        "creatureType": "beast",
+        "profiles": [],
+        "profileWeights": {},
+        "modifiers": [
+          "bestial"
+        ],
+        "families": []
+      }
+    },
+    {
+      "name": "Invisible Stalker",
+      "identity": {
+        "name": "invisible stalker",
+        "subtype": "",
+        "identityText": "invisible stalker",
+        "creatureType": "elemental",
+        "profiles": [
+          "hunter"
+        ],
+        "profileWeights": {
+          "hunter": 0.6
+        },
+        "modifiers": [
+          "incorporeal"
+        ],
+        "families": []
+      }
+    },
+    {
+      "name": "Synthetic Dragon",
+      "identity": {
+        "name": "synthetic dragon",
+        "subtype": "",
+        "identityText": "synthetic dragon",
+        "creatureType": "dragon",
+        "profiles": [],
+        "profileWeights": {},
+        "modifiers": [
+          "hoarder",
+          "magical"
+        ],
+        "families": [
+          "dragon"
+        ]
+      }
+    },
+    {
+      "name": "Synthetic Ooze",
+      "identity": {
+        "name": "synthetic ooze",
+        "subtype": "",
+        "identityText": "synthetic ooze",
+        "creatureType": "ooze",
+        "profiles": [],
+        "profileWeights": {},
+        "modifiers": [],
+        "families": []
+      }
+    },
+    {
+      "name": "Unknown Creature",
+      "identity": {
+        "name": "unknown creature",
+        "subtype": "",
+        "identityText": "unknown creature",
+        "creatureType": "humanoid",
+        "profiles": [
+          "commoner"
+        ],
+        "profileWeights": {
+          "commoner": 0.7
+        },
+        "modifiers": [],
+        "families": []
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 5,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 2,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.LapisLazuli\",\"value\":\"15\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 15,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"15\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822
+      ]
+    },
+    {
+      "name": "Goblin Smith",
+      "cr": 0.25,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 5,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 9,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.BoneCharm",
+            "type": "loot",
+            "img": "icons/equipment/neck/collar-carved-bone-teeth-ring.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.BoneCharmDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "boneCharm",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:boneCharm"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 9,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 17,
+        "ep": 0,
+        "gp": 4,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 19,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.BoneCharm",
+            "type": "loot",
+            "img": "icons/equipment/neck/collar-carved-bone-teeth-ring.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.BoneCharmDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "boneCharm",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:boneCharm"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 18,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 15,
+        "ep": 0,
+        "gp": 10,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 29,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.BoneCharm",
+            "type": "loot",
+            "img": "icons/equipment/neck/collar-carved-bone-teeth-ring.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.BoneCharmDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "boneCharm",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:boneCharm"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 28,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Moonstone\",\"value\":\"65\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/pearl-water.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 65,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"65\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406
+      ]
+    },
+    {
+      "name": "Hobgoblin Captain",
+      "cr": 3,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 13,
+        "ep": 0,
+        "gp": 16,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 19,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.VialOfBlood",
+            "type": "loot",
+            "img": "icons/consumables/potions/bottle-round-corked-orante-red.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.VialOfBloodDescription</p>"
+              },
+              "price": {
+                "value": 1,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "vialOfBlood",
+                "catalogGroup": "arcane"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:vialOfBlood"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 17,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 18,
+        "ep": 0,
+        "gp": 9,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 38,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.VialOfBlood",
+            "type": "loot",
+            "img": "icons/consumables/potions/bottle-round-corked-orante-red.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.VialOfBloodDescription</p>"
+              },
+              "price": {
+                "value": 1,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "vialOfBlood",
+                "catalogGroup": "arcane"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:vialOfBlood"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 35,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Azurite\",\"value\":\"5\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-fragments-turquoise.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"5\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 17,
+        "ep": 0,
+        "gp": 20,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 57,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.VialOfBlood",
+            "type": "loot",
+            "img": "icons/consumables/potions/bottle-round-corked-orante-red.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.VialOfBloodDescription</p>"
+              },
+              "price": {
+                "value": 1,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "vialOfBlood",
+                "catalogGroup": "arcane"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:vialOfBlood"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 52,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Pearl\",\"value\":\"200\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/pearl-natural.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 200,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"200\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155
+      ]
+    },
+    {
+      "name": "Vampire Spawn",
+      "cr": 5,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 15,
+        "ep": 0,
+        "gp": 31,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 127,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Bloodstone\",\"value\":\"35\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-rectangle-red.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 35,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"35\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109,
+        0.3341510323807597,
+        0.983241556910798,
+        0.388584918808192,
+        0.5480471786577255,
+        0.46612322330474854,
+        0.9943393093999475,
+        0.8750469204969704,
+        0.7114081925246865,
+        0.9577301265671849,
+        0.9749922163318843
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 117,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Moonstone\",\"value\":\"65\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/pearl-water.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 65,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"65\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateCrown",
+            "type": "loot",
+            "img": "icons/equipment/head/crown-feather-brown.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateCrownDescription</p>"
+              },
+              "price": {
+                "value": 250,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateCrown",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:ornateCrown"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571,
+        0.38075808389112353
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 27,
+        "ep": 0,
+        "gp": 70,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.ExoticFeather",
+            "type": "loot",
+            "img": "icons/commodities/materials/feather-colored-blue.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.ExoticFeatherDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "exoticFeather",
+                "catalogGroup": "curiosities"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:exoticFeather"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.RoyalSeal",
+            "type": "loot",
+            "img": "icons/tools/fasteners/plating-ring-metal-housing.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.RoyalSealDescription</p>"
+              },
+              "price": {
+                "value": 50,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "royalSeal",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:royalSeal"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101,
+        0.7888243393972516,
+        0.06960318307392299,
+        0.4743740945123136,
+        0.7757360816467553
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 255,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Amber\",\"value\":\"125\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 125,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"125\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109,
+        0.3341510323807597,
+        0.983241556910798,
+        0.388584918808192,
+        0.5480471786577255,
+        0.46612322330474854,
+        0.9943393093999475,
+        0.8750469204969704,
+        0.7114081925246865,
+        0.9577301265671849,
+        0.9749922163318843
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 235,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Zircon\",\"value\":\"100\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-round-black.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 100,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"100\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateCrown",
+            "type": "loot",
+            "img": "icons/equipment/head/crown-feather-brown.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateCrownDescription</p>"
+              },
+              "price": {
+                "value": 250,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateCrown",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:ornateCrown"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571,
+        0.38075808389112353
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 35,
+        "ep": 0,
+        "gp": 142,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.ExoticFeather",
+            "type": "loot",
+            "img": "icons/commodities/materials/feather-colored-blue.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.ExoticFeatherDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "exoticFeather",
+                "catalogGroup": "curiosities"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:exoticFeather"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.RoyalSeal",
+            "type": "loot",
+            "img": "icons/tools/fasteners/plating-ring-metal-housing.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.RoyalSealDescription</p>"
+              },
+              "price": {
+                "value": 50,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "royalSeal",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:royalSeal"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101,
+        0.7888243393972516,
+        0.06960318307392299,
+        0.4743740945123136,
+        0.7757360816467553
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 383,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Topaz\",\"value\":\"400\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-octagon-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 400,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"400\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109,
+        0.3341510323807597,
+        0.983241556910798,
+        0.388584918808192,
+        0.5480471786577255,
+        0.46612322330474854,
+        0.9943393093999475,
+        0.8750469204969704,
+        0.7114081925246865,
+        0.9577301265671849,
+        0.9749922163318843
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 352,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Aquamarine\",\"value\":\"300\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 300,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"300\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SmallIdol",
+            "type": "loot",
+            "img": "icons/commodities/treasure/figurine-idol.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SmallIdolDescription</p>"
+              },
+              "price": {
+                "value": 5,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "smallIdol",
+                "catalogGroup": "religious"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:smallIdol"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateCrown",
+            "type": "loot",
+            "img": "icons/equipment/head/crown-feather-brown.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateCrownDescription</p>"
+              },
+              "price": {
+                "value": 250,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateCrown",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:ornateCrown"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571,
+        0.38075808389112353
+      ]
+    },
+    {
+      "name": "Mummy Lord",
+      "cr": 15,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 33,
+        "ep": 0,
+        "gp": 215,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.ExoticFeather",
+            "type": "loot",
+            "img": "icons/commodities/materials/feather-colored-blue.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.ExoticFeatherDescription</p>"
+              },
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "exoticFeather",
+                "catalogGroup": "curiosities"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:exoticFeather"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.RoyalSeal",
+            "type": "loot",
+            "img": "icons/tools/fasteners/plating-ring-metal-housing.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.RoyalSealDescription</p>"
+              },
+              "price": {
+                "value": 50,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "royalSeal",
+                "catalogGroup": "treasure"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:royalSeal"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101,
+        0.7888243393972516,
+        0.06960318307392299,
+        0.4743740945123136,
+        0.7757360816467553
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 92,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SignetRing",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-engraved-silver-teal.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SignetRingDescription</p>"
+              },
+              "price": {
+                "value": 12,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "signetRing",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:signetRing"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 87,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Moonstone\",\"value\":\"65\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/pearl-water.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 65,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"65\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateKey",
+            "type": "loot",
+            "img": "icons/sundries/misc/key-steel-grey.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateKeyDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateKey",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:ornateKey"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 15,
+        "ep": 0,
+        "gp": 52,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 184,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SignetRing",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-engraved-silver-teal.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SignetRingDescription</p>"
+              },
+              "price": {
+                "value": 12,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "signetRing",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:signetRing"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 175,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Zircon\",\"value\":\"100\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-round-black.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 100,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"100\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateKey",
+            "type": "loot",
+            "img": "icons/sundries/misc/key-steel-grey.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateKeyDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateKey",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:ornateKey"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 20,
+        "ep": 0,
+        "gp": 105,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 276,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SignetRing",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-engraved-silver-teal.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SignetRingDescription</p>"
+              },
+              "price": {
+                "value": 12,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "signetRing",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:signetRing"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098,
+        0.5314591128844768,
+        0.21594200655817986,
+        0.1045342271681875,
+        0.07054510014131665,
+        0.31888069794513285,
+        0.12981509510427713,
+        0.7072464197408408,
+        0.5828870958648622,
+        0.37931243260391057,
+        0.2629479970782995,
+        0.7509047293569893,
+        0.9307009153999388,
+        0.1772740560118109
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 263,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Aquamarine\",\"value\":\"300\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 300,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"300\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.OrnateKey",
+            "type": "loot",
+            "img": "icons/sundries/misc/key-steel-grey.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.OrnateKeyDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "ornateKey",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:ornateKey"
+        }
+      ],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006,
+        0.1805165521800518,
+        0.5500854735728353,
+        0.2589667965658009,
+        0.9431216625962406,
+        0.8215009802952409,
+        0.15529390866868198,
+        0.8293947107158601,
+        0.4669222899246961,
+        0.060704877600073814,
+        0.02245523571036756,
+        0.5372887724079192,
+        0.8299602644983679,
+        0.8453321186825633,
+        0.6809180665295571
+      ]
+    },
+    {
+      "name": "Dao Merchant",
+      "cr": 11,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 36,
+        "ep": 0,
+        "gp": 157,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.SealedLetter",
+            "type": "loot",
+            "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.SealedLetterDescription</p>"
+              },
+              "price": {
+                "value": 0,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "sealedLetter",
+                "catalogGroup": "narrative-hook"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-hook:sealedLetter"
+        }
+      ],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653,
+        0.37518393830396235,
+        0.28097337577492,
+        0.44437972153536975,
+        0.3920566341839731,
+        0.30508305062539876,
+        0.6009102147072554,
+        0.3112035670783371,
+        0.3535590418614447,
+        0.10022239410318434,
+        0.9166125757619739,
+        0.7837381723802537,
+        0.017449214588850737,
+        0.8899814796168357,
+        0.6584271863102913,
+        0.7483611104544252,
+        0.013447124976664782,
+        0.3117697557900101
+      ]
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Wolf",
+      "cr": 0.125,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Invisible Stalker",
+      "cr": 6,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": []
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 870,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Amber\",\"value\":\"125\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 125,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"125\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 794,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Aquamarine\",\"value\":\"300\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 300,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"300\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Amber\",\"value\":\"125\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-amber-insect-orange.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 125,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"125\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 37,
+        "ep": 0,
+        "gp": 489,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1740,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Jade\",\"value\":\"250\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-large-green.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 250,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"250\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1588,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Diamond\",\"value\":\"1,000\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-radiant-teal.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 1000,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"1,000\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.BlueSapphire\",\"value\":\"600\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-round-teal.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 600,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"600\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 34,
+        "ep": 0,
+        "gp": 982,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 2610,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Aquamarine\",\"value\":\"300\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 300,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"300\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327,
+        0.2504511415027082,
+        0.4223777682054788,
+        0.5906901974231005,
+        0.8369336591567844,
+        0.23507591942325234,
+        0.980845961952582,
+        0.8608870944008231,
+        0.32687550294212997,
+        0.6826027217321098
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 2382,
+        "pp": 0
+      },
+      "gems": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Diamond\",\"value\":\"1,000\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-radiant-teal.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 1000,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"1,000\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        },
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.Diamond\",\"value\":\"1,000\"}",
+            "type": "loot",
+            "img": "icons/commodities/gems/gem-faceted-radiant-teal.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 1000,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.GemDescription:{\"value\":\"1,000\"}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "gem"
+        }
+      ],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629,
+        0.49967672815546393,
+        0.6420009464491159,
+        0.8614561874419451,
+        0.5964697764720768,
+        0.0907501564361155,
+        0.14020979800261557,
+        0.950088276527822,
+        0.9245554457884282,
+        0.8894689562730491,
+        0.5505083699245006
+      ]
+    },
+    {
+      "name": "Synthetic Dragon",
+      "cr": 20,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 31,
+        "ep": 0,
+        "gp": 1475,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475,
+        0.5132546538952738,
+        0.43884300347417593,
+        0.3864258255343884,
+        0.683315600734204,
+        0.13638007384724915,
+        0.27848856523633003,
+        0.4151179750915617,
+        0.4835572545416653
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.23645552527159452
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408
+      ]
+    },
+    {
+      "name": "Synthetic Ooze",
+      "cr": 2,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryLow",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryLow",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.PlainCopperBand\",\"value\":2}",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-copper.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.ValuableDescription:{\"value\":2}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "valuable:ring"
+        }
+      ],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryLow",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "normal",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "normal",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.PlainCopperBand\",\"value\":2}",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-copper.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.ValuableDescription:{\"value\":2}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "valuable:ring"
+        }
+      ],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "normal",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryHigh",
+      "seed": 1,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 1,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.FamilyBrooch",
+            "type": "loot",
+            "img": "icons/commodities/treasure/brooch-jeweled-green.webp",
+            "system": {
+              "quantity": 1,
+              "description": {
+                "value": "<p>EASYLOOT.Items.FamilyBroochDescription</p>"
+              },
+              "price": {
+                "value": 10,
+                "denomination": "gp"
+              }
+            },
+            "flags": {
+              "easy-loot": {
+                "catalogId": "familyBrooch",
+                "catalogGroup": "personal"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "narrative-item:familyBrooch"
+        }
+      ],
+      "rngTrace": [
+        0.23645552527159452,
+        0.3692706737201661,
+        0.5042420323006809,
+        0.7048832636792213,
+        0.05054362863302231,
+        0.3695183543022722,
+        0.7747629624791443,
+        0.556188570568338,
+        0.0164932357147336,
+        0.6392460397910327
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryHigh",
+      "seed": 42,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [
+        {
+          "item": {
+            "name": "EASYLOOT.Items.PricedName:{\"name\":\"EASYLOOT.Items.PlainCopperBand\",\"value\":2}",
+            "type": "loot",
+            "img": "icons/equipment/finger/ring-band-copper.webp",
+            "system": {
+              "quantity": 1,
+              "price": {
+                "value": 2,
+                "denomination": "gp"
+              },
+              "description": {
+                "value": "<p>EASYLOOT.Items.ValuableDescription:{\"value\":2}</p>"
+              }
+            }
+          },
+          "quantity": 1,
+          "source": "valuable:ring"
+        }
+      ],
+      "narrative": [],
+      "rngTrace": [
+        0.2523451747838408,
+        0.08812504541128874,
+        0.5772811982315034,
+        0.22255426598712802,
+        0.37566019711084664,
+        0.02566390484571457,
+        0.4472812858875841,
+        0.1184600037522614,
+        0.8738137057516724,
+        0.9946342753246427,
+        0.8532027236651629
+      ]
+    },
+    {
+      "name": "Unknown Creature",
+      "cr": 0,
+      "wealthLevel": "veryHigh",
+      "seed": 991,
+      "coins": {
+        "cp": 0,
+        "sp": 0,
+        "ep": 0,
+        "gp": 0,
+        "pp": 0
+      },
+      "gems": [],
+      "valuables": [],
+      "narrative": [],
+      "rngTrace": [
+        0.6201324281282723,
+        0.1659981852862984,
+        0.3654316486790776,
+        0.35108551452867687,
+        0.8521388187073171,
+        0.6032767698634416,
+        0.5014249179512262,
+        0.5476207376923412,
+        0.644475317094475
+      ]
+    }
+  ]
+}
